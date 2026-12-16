@@ -165,3 +165,12 @@ the system; to override it, start with `--lang pt-BR` or set `FINDEX_LANG`.
 
 findex is free. Occasionally, and never while you are typing, a small non-blocking panel offers a link
 to donate. *Maybe later* hides it for a while, *I already donated* stops it, and typing closes it.
+
+## Renaming many files at once
+
+Select several results and press **F2** (or Edit → Rename). Type a pattern for the new names: `*` is the old name and
+`#` a number (`###` gives 001, 002, …). The extension is kept unless your pattern has one. `Trip-###` turns
+`IMG_4012.jpg`, `IMG_4013.jpg` into `Trip-001.jpg`, `Trip-002.jpg`. Nothing is renamed if two files would end up with
+the same name or a name is already taken. **Edit → Undo Rename** puts the last rename back.
+
+![bulk rename](images/bulk-rename.png)
