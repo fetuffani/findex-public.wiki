@@ -15,6 +15,8 @@ Open the **Disk usage** tab, or start with `findex-gui --du ~/`.
 - **Treemap**: each rectangle is a file, sized by bytes and shaded as a cushion so nested folders are
   visible. Hover to see the path and size, click to select the corresponding row, and double-click to zoom
   into that folder.
+- **Choose what to analyze**: the drop-down next to Refresh lists every indexed root (each drive, each
+  indexed folder); the path box takes any folder inside them: type or paste it and press Enter.
 - **Refresh** reloads from the current index.
 
 ## In the terminal
