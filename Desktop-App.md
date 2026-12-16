@@ -23,7 +23,7 @@ Click it again to reverse the order. The app remembers the columns and the last 
 
 - **File details** include Size, Date modified, Extension, Type, Attributes, Date created and Date accessed.
   Enable creation and access dates under Options → Indexes. Folder Size includes all descendants.
-  Files and Folders count direct children.
+  **Folder Contents → Files** and **Folders** count direct children.
 - **Date Recently Changed** shows when findex detected a creation, edit or rename. The initial scan leaves
   it blank. Turn tracking on or off in Options → Indexes. Use `rc:today` to find changes observed today, including older files that you moved today.
 - **File lists** contains **File List Filename** and **File List Full Path**. Both show the source EFU. They are blank for live disk entries.
@@ -34,6 +34,9 @@ Click it again to reverse the order. The app remembers the columns and the last 
   Keywords. Enable **Media → Title** to show the titles of both documents and audio files. Try
   `authors: pages:>5` to find documents with a named author and more than five pages.
   See [document properties](Search-Syntax#document-properties) for supported formats and how counts work.
+- **Version Information** shows File Version, Product Version, Product Name, Original Filename and Internal
+  Name for [Windows files](Search-Syntax#windows-version-information). You can also toggle Company,
+  Description, Copyright and Comment here. Each of those columns is shared with Documents or Media.
 - **Size on Disk**, **Owner**, media and document properties, and hashes are read on demand. They can take a moment
   on slow or network drives. The **Hashes** submenu offers CRC-32 and SHA-256 for files up to 1 GiB.
 

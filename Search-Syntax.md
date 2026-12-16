@@ -195,18 +195,33 @@ Values are remembered until the file changes.
 | `size-on-disk:` | allocated file bytes | `size-on-disk:>4mb` |
 | `title:` | audio and documents | `title:"annual report"` |
 | `authors:` or `author:` | documents | `authors:"Ana Lima"` |
-| `company:` `copyright:` | documents | `company:press copyright:2026` |
-| `description:` `subject:` | documents | `description:forecast` |
+| `company:` `copyright:` | documents and Windows files | `company:press copyright:2026` |
+| `description:` | documents and Windows files | `description:forecast` |
+| `subject:` | documents | `subject:budget` |
 | `keywords:` or `tags:` | documents | `tags:finance` |
 | `page-count:` or `pages:` | documents with a page or slide count | `pages:2..10` |
 | `word-count:` or `words:` | documents and text files | `words:>500 sort:word-count-descending` |
-| `artist:` `album:` `genre:` `comment:` | audio | `artist:coltrane`, `album:` (has an album) |
+| `artist:` `album:` `genre:` | audio | `artist:coltrane`, `album:` (has an album) |
+| `comment:` | audio and Windows files | `comment:trial` |
+| `file-version:` or `version:` | Windows files | `file-version:2.10*` |
+| `product-name:` `product-version:` | Windows files | `product-name:orchard sort:product-version` |
+| `original-filename:` `internal-name:` `file-description:` | Windows files | `original-filename:orchard.dll` |
 | `length:` | audio | `length:>5:00`, `length:30..90` (seconds) |
 | `bitrate:` (`audio-bitrate:`) | audio | `bitrate:>=320kbps` |
 | `album-artist:` `track:` `year:` `audio-sample-rate:` `audio-channels:` | audio | `year:1959`, `audio-channels:2` |
 | `md5:` `sha1:` `sha256:` `crc32:` | any file | `sha256:ba7816bf…` (a prefix is enough) |
 | `runcount:` | files opened from findex | `runcount:>=5`, `runcount:0` (never opened) |
 | `daterun:` (`dr:`) | files opened from findex | `daterun:today`, `dr:lastweek` |
+
+### Windows version information
+
+Use `file-version: sort:file-version-descending` to list files with a version, newest number first. A version
+is searchable as text, so `version:beta` also works. Sorting compares the numbers in sequence, placing
+`2.3` before `2.10`. Use `file-description:` to limit description matches to Windows files.
+
+On Windows and Linux, findex reads the embedded version information in EXE, DLL, SYS and other common
+Windows image files without running them. It prefers the text in the resource and uses the four-part
+numeric version if that text is missing. Files without version information show blank cells.
 
 ### Document properties
 
