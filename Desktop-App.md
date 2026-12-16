@@ -20,7 +20,9 @@ Documents, Executables, Folders, Pictures, Video. A filter combines with whateve
 
 **View → Columns** shows or hides Size, Date modified, Extension, Type, Attributes, Date created, Date
 accessed, Files and Folders (what a folder directly contains), Run Count and Date Run (how often and when you
-opened a result from findex). Click a column header to sort by it. Attributes use Everything's letters: R read-only, H hidden,
+opened a result from findex), Size on Disk, Dimensions, Length, Title, Artist and Album. Click a column header to
+sort by it (not yet for the last six). The last six are read from the files while the results are shown, so they
+can take a moment on slow or network drives; they are only read while one of them is visible. Attributes use Everything's letters: R read-only, H hidden,
 S system, D folder, O offline, L link. Date created and Date accessed need those dates indexed (Options →
 Indexes).
 
