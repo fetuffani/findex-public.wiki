@@ -157,6 +157,7 @@ the system; to override it, start with `--lang pt-BR` or set `FINDEX_LANG`.
 | `--du [path]` | open the Disk usage tab, optionally at a folder |
 | `-root <dir>` | index only this folder in-process (repeatable) |
 | `-instance <name>` | connect to a named daemon instance |
+| `--server <url>` | search a [findex server](HTTP-Server#searching-a-server-from-the-desktop-app) instead of the local index |
 | `--theme dark\|light` | theme for this run |
 | `--lang <tag>` | interface language (`en-US`, `pt-BR`) |
 | `-startup` | start hidden in the tray |

@@ -60,7 +60,8 @@ proxy such as Caddy or nginx) on untrusted networks.
 curl -u me:secret 'http://127.0.0.1:8088/api/search?q=ext:pdf&count=5&sort=size-descending'
 ```
 
-Returns the same envelope as `findex -json` (total, elapsed time and results).
+Returns the same envelope as `findex -json` (total, elapsed time and results). Each result also carries
+`mtime_ns`, `ctime_ns` and `flags`, the exact values the desktop app uses when it searches this server.
 
 ### `GET /api/stats`
 
@@ -69,3 +70,19 @@ Index statistics.
 ### `GET /download?path=…`
 
 Only when downloads are allowed, and only for paths that are in the index.
+
+## Searching a server from the desktop app
+
+**Tools → Connect to Server…** asks for the server address, for example `http://nas:8088`. If the server
+has a password, type it in the address: `http://user:password@nas:8088`. Results then come from the
+server, and the status bar shows `Server: http://nas:8088`. **Tools → Disconnect from Server** returns to
+the local index, which keeps updating in the background while you are connected.
+
+To always start connected, choose **Options → General → Startup index → Remote server** and enter the
+address, or start the app with `findex-gui --server http://nas:8088`. findex remembers the last address
+without its password.
+
+While connected, the Disk usage tab is not available, and opening a result only works if its path also
+exists on your computer (a shared drive mounted at the same path, for example).
+
+![Searching a findex server](images/remote-server.png)
