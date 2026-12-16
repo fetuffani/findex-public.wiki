@@ -26,6 +26,14 @@ Indexes).
 
 ![All columns](images/columns.png)
 
+## Colors
+
+**Tools → Options → Colors** changes the result list colours of the current theme: text, background,
+alternate rows, and selected rows (with an option to make them bold). Type colours as `#rrggbb`; an empty box
+keeps the theme colour. Dark and light themes keep their own colours.
+
+![Custom colours](images/colors.png)
+
 ## Sorting
 
 Click a column header (Name, Path, Size, Date modified) to sort, and click again to reverse. Sorting is
