@@ -38,7 +38,11 @@ By default only the full path is printed. Add columns with `-name`, `-path`, `-f
 ```sh
 findex -rc -name -sort rc-descending rc:today
 findex -file-list-filename -full-path "file: filelist-filename:*.efu"
+findex -root ./reports -name "authors:ana pages:>5 sort:word-count-descending"
 ```
+
+With `-root`, the CLI can read [document metadata](Search-Syntax#document-properties) in its own
+worker process. This works without a daemon or a background content index.
 
 ## Output formats
 

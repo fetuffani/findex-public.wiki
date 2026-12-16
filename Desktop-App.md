@@ -30,8 +30,15 @@ Click it again to reverse the order. The app remembers the columns and the last 
 - **Run History** contains **Run Count** and **Date Run**. They track how often and when you opened a result from findex.
 - **Media** includes Dimensions, Length, Title, Artist, Album, Bitrate (kbps), Sample rate (Hz), Channels,
   Year, Genre, Track and Comment.
-- **Size on Disk**, **Owner**, media properties and hashes are read on demand. They can take a moment
+- **Documents** contains Authors, Company, Copyright, Description, Page Count, Word Count, Subject and
+  Keywords. Enable **Media → Title** to show the titles of both documents and audio files. Try
+  `authors: pages:>5` to find documents with a named author and more than five pages.
+  See [document properties](Search-Syntax#document-properties) for supported formats and how counts work.
+- **Size on Disk**, **Owner**, media and document properties, and hashes are read on demand. They can take a moment
   on slow or network drives. The **Hashes** submenu offers CRC-32 and SHA-256 for files up to 1 GiB.
+
+Scroll horizontally when you select more columns than fit. Names and paths appear first while the app
+loads details for visible rows. You can change columns without losing your selection.
 
 The Attributes column uses [attribute letters](Search-Syntax#attribute-letters). For example, RH means read-only and hidden.
 

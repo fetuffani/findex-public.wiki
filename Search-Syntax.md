@@ -193,13 +193,36 @@ Values are remembered until the file changes.
 | `date-taken:` `camera-maker:` `camera-model:` | photos (EXIF) | `date-taken:2024`, `camera-model:"eos r5"` |
 | `owner:` | files and folders | `owner:ana` |
 | `size-on-disk:` | allocated file bytes | `size-on-disk:>4mb` |
-| `artist:` `album:` `title:` `genre:` `comment:` | audio | `artist:coltrane`, `album:` (has an album) |
+| `title:` | audio and documents | `title:"annual report"` |
+| `authors:` or `author:` | documents | `authors:"Ana Lima"` |
+| `company:` `copyright:` | documents | `company:press copyright:2026` |
+| `description:` `subject:` | documents | `description:forecast` |
+| `keywords:` or `tags:` | documents | `tags:finance` |
+| `page-count:` or `pages:` | documents with a page or slide count | `pages:2..10` |
+| `word-count:` or `words:` | documents and text files | `words:>500 sort:word-count-descending` |
+| `artist:` `album:` `genre:` `comment:` | audio | `artist:coltrane`, `album:` (has an album) |
 | `length:` | audio | `length:>5:00`, `length:30..90` (seconds) |
 | `bitrate:` (`audio-bitrate:`) | audio | `bitrate:>=320kbps` |
 | `album-artist:` `track:` `year:` `audio-sample-rate:` `audio-channels:` | audio | `year:1959`, `audio-channels:2` |
 | `md5:` `sha1:` `sha256:` `crc32:` | any file | `sha256:ba7816bf…` (a prefix is enough) |
 | `runcount:` | files opened from findex | `runcount:>=5`, `runcount:0` (never opened) |
 | `daterun:` (`dr:`) | files opened from findex | `daterun:today`, `dr:lastweek` |
+
+### Document properties
+
+The reader supports DOCX, XLSX, PPTX, their macro-enabled counterparts, ODT, ODS, ODP, PDF and EPUB.
+Which fields are present depends on the application that saved the file. For example, the page count
+of a Word document comes from its saved statistics. A PDF supplies the number of pages. A presentation
+can supply the number of slides.
+
+Use a field with no value, such as `authors:`, to find documents that have that field. Text filters support
+wildcards, case and diacritic options. For example, `authors:*silva company:press` finds names ending
+in Silva at a company whose name contains press.
+
+These properties work with background content indexing turned off. If a document has no saved word
+count, findex counts whitespace-separated words in the extracted text. This also works for plain text
+and other [supported files](Content-Search). Word counts may differ from a word processor. A missing
+value, timeout or incomplete count leaves the column blank. Scanned PDFs without text do not undergo OCR.
 
 ## Not yet supported
 
