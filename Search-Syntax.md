@@ -161,7 +161,9 @@ Values are remembered until the file changes.
 | `width:` `height:` | images | `width:>=3840`, `height:<100` |
 | `dimensions:` | images | `dimensions:1920x1080`, `dimensions:>=1920x1080` |
 | `date-taken:` `camera-maker:` `camera-model:` | photos (EXIF) | `date-taken:2024`, `camera-model:"eos r5"` |
-| `artist:` `album:` `title:` `genre:` | audio | `artist:coltrane`, `album:` (has an album) |
+| `owner:` | files and folders | `owner:ana` |
+| `size-on-disk:` | allocated file bytes | `size-on-disk:>4mb` |
+| `artist:` `album:` `title:` `genre:` `comment:` | audio | `artist:coltrane`, `album:` (has an album) |
 | `length:` | audio | `length:>5:00`, `length:30..90` (seconds) |
 | `bitrate:` (`audio-bitrate:`) | audio | `bitrate:>=320kbps` |
 | `album-artist:` `track:` `year:` `audio-sample-rate:` `audio-channels:` | audio | `year:1959`, `audio-channels:2` |
@@ -171,5 +173,5 @@ Values are remembered until the file changes.
 
 ## Not yet supported
 
-Other Everything 1.5 functions (`owner:`, executable version, …) are
+Other Everything 1.5 functions (executable version, …) are
 recognized: they match nothing and the status bar shows a warning.
