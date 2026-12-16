@@ -209,3 +209,14 @@ Select several results and press **F2** (or Edit → Rename). Type a pattern for
 the same name or a name is already taken. **Edit → Undo Rename** puts the last rename back.
 
 ![bulk rename](images/bulk-rename.png)
+
+## Thumbnail layouts
+
+**View → Layout** switches the results between **Details** (the list, Ctrl+Shift+6) and a grid of
+**Medium**, **Large** or **Extra Large Thumbnails** (Ctrl+Shift+3, 2, 1). PNG and JPEG images show a
+preview; other files and folders show their icon. Thumbnails are made in the background as tiles
+scroll into view, so the window stays responsive. Clicking, double-clicking, the context menu and the
+keyboard work as in the list: Left and Right move one tile, Up and Down one row. The layout is
+remembered.
+
+![Large thumbnails](images/thumbnails.png)
