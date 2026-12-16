@@ -16,6 +16,15 @@ appear as folders are read. Indexing runs at low priority so the computer stays 
 The **filter bar** under the search box narrows results by type: Everything, Audio, Compressed,
 Documents, Executables, Folders, Pictures, Video. A filter combines with whatever you type.
 
+## Columns
+
+**View → Columns** shows or hides Size, Date modified, Extension, Type, Attributes, Date created and Date
+accessed. Click a column header to sort by it. Attributes use Everything's letters: R read-only, H hidden,
+S system, D folder, O offline, L link. Date created and Date accessed need those dates indexed (Options →
+Indexes).
+
+![All columns](images/columns.png)
+
 ## Sorting
 
 Click a column header (Name, Path, Size, Date modified) to sort, and click again to reverse. Sorting is
