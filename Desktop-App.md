@@ -26,6 +26,20 @@ Indexes).
 
 ![All columns](images/columns.png)
 
+## Right-click menu
+
+**Tools → Options → Context menu** hides entries you do not use and adds your own commands to the right-click
+menu of results, one per line as `Name = command`:
+
+```
+Open in VS Code = code "%1"
+Terminal here = gnome-terminal --working-directory "%p"
+```
+
+`%1` is the full path, `%p` its folder and `%n` the file name. Commands start directly, not through a shell.
+
+![Custom command in the right-click menu](images/context-menu.png)
+
 ## Colors
 
 **Tools → Options → Colors** changes the result list colours of the current theme: text, background,
