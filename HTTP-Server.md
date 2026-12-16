@@ -54,7 +54,7 @@ proxy such as Caddy or nginx) on untrusted networks.
 |---|---|
 | `q` | search, same [syntax](Search-Syntax) |
 | `offset`, `count` | paging |
-| `sort` | `name`, `path`, `size`, `dm`, with optional `-descending` |
+| `sort` | `name`, `path`, `size`, `dm`, `extension`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, with optional `-descending` |
 
 ```sh
 curl -u me:secret 'http://127.0.0.1:8088/api/search?q=ext:pdf&count=5&sort=size-descending'
