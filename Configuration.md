@@ -1,0 +1,155 @@
+# Configuration
+
+findex reads `config.toml` from:
+
+| System | Path |
+|---|---|
+| Linux | `~/.config/findex/config.toml` |
+| Windows | `%APPDATA%\findex\config.toml` |
+
+Every key is optional, and a missing file means all defaults. After editing, restart `findexd` (or run
+`findex reindex` if you only changed what gets indexed). `findexd --print-config` shows the effective
+configuration.
+
+A complete commented example is at the end of this page.
+
+## Index
+
+| Key | Default | |
+|---|---|---|
+| `roots` | home folder (Linux), all fixed drives (Windows) | folders to index |
+| `exclude_paths` | `[]` | folders to skip entirely |
+| `exclude_globs` | `[]` | glob patterns to skip, e.g. `"**/.git/objects/**"` |
+| `exclude_hidden` | `false` | skip hidden files (dotfiles on Linux, hidden attribute on Windows) |
+| `one_filesystem` | `false` | don't cross into other mounted filesystems |
+| `ntfs_fast_scan` | `true` | Windows: read NTFS drives straight from the Master File Table, which is much faster than walking folders. Needs findex to run as administrator; otherwise folders are walked |
+| `watch` | `true` | pick up changes live |
+| `save_interval_secs` | `300` | how often the index is saved to disk |
+| `index_created` | `false` | keep creation dates for `datecreated:` / `dc:` and sorting by date created (8 bytes per entry); without it `dc:` uses the change time |
+| `index_accessed` | `false` | keep access dates for `dateaccessed:` / `da:` and sorting by date accessed (8 bytes per entry) |
+| `index_file` | *(empty)* | where the index database is stored; empty = `index.fdx` in the data folder |
+| `rescan_daily_at` | none | Full rescan every day at this local time, e.g. `"03:00"` (Options → Indexes → Full rescan). Useful with `watch = false` or for drives that change while findex is closed |
+| `rescan_every_hours` | `0` | Full rescan every N hours (0 = never); `rescan_daily_at` wins if both are set |
+| `file_lists` | `[]` | EFU file lists (Everything format) indexed alongside your drives; edits to a list are picked up within seconds |
+| `fast_sort_size` | `true` | keep a pre-sorted size order (4 bytes per file); off = sort by size per search |
+| `fast_sort_mtime` | `true` | keep a pre-sorted date-modified order (4 bytes per file); off = sort per search |
+| `junk_rules_file` | built-in | your own [junk rules](#junk-rules) |
+
+Virtual filesystems (`/proc`, `/sys`, `/dev`, tmpfs, overlay mounts, …) are always skipped.
+
+```toml
+roots = ["/home/me", "/data"]
+exclude_paths = ["/home/me/.local/share/Steam"]
+exclude_globs = ["**/node_modules/**"]
+```
+
+## `[content]`
+
+See [Content search](Content-Search).
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `true` | index document contents |
+| `roots` | Documents and Desktop | folders whose documents are content-indexed |
+| `max_file_mb` | `256` | skip bigger files |
+| `max_text_mb` | `16` | maximum extracted text per file |
+| `workers` | `0` (= cores ÷ 4, at least 1) | parallel extractor processes |
+| `read_limit_mb_s` | `20` | disk read budget |
+| `timeout_secs` | `30` | per-file extraction timeout |
+| `lowest_priority` | `true` | idle CPU/I/O priority for extractors |
+| `auto_throttle` | `true` | pause under system pressure (Linux PSI) |
+
+## `[http]`
+
+See [HTTP server](HTTP-Server).
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `false` | |
+| `bind` | `127.0.0.1:8088` | listen address |
+| `username` | none | Basic-auth user |
+| `password_hash` | none | argon2id hash (`findex-server --hash-password`) |
+| `allow_download` | `false` | allow `/download` |
+
+## Junk rules
+
+Built-in rules classify caches, temp files, thumbnails, logs, package caches, trash, build artifacts
+and OS metadata on each platform. To customize them, point `junk_rules_file` to a TOML file:
+
+```toml
+include_defaults = true        # start from the built-in rules
+enable = ["dev"]               # switch categories on…
+disable = ["logs"]             # …or off
+
+[[rule]]
+category = "caches"
+pattern = "~/.mycache"         # path pattern: ~ and %ENV% allowed, ** crosses folders
+kind = "path"
+
+[[rule]]
+category = "temp"
+pattern = "*.swp"              # name pattern
+kind = "name"
+dir_only = false
+```
+
+`kind` defaults to `path` when the pattern contains a separator, otherwise `name`. Categories: `caches`,
+`temp`, `os-meta`, `thumbnails`, `logs`, `packages`, `trash`, `dev`, `system`. When several rules match,
+the most specific category wins, and everything inside a junk folder inherits its category.
+
+## Environment variables
+
+| Variable | |
+|---|---|
+| `FINDEX_CONFIG` | config file path |
+| `FINDEX_DATA_DIR` | data folder (index, content database) |
+| `FINDEX_SOCKET` | daemon socket / pipe name |
+| `FINDEX_INSTANCE` | instance name |
+| `FINDEX_LANG` | interface language (`en-US`, `pt-BR`) |
+| `FINDEX_LOG` | log filter, e.g. `findexd=debug` |
+
+The desktop app edits `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime` and `index_file` from **Tools → Options → Indexes**.
+Saving there rewrites `config.toml` (comments in the file are not kept). Changes apply the next time the
+indexer starts; **Force rebuild** rescans everything now.
+
+## File lists
+
+A file list is an `.efu` file (the format Everything uses: CSV with `Filename,Size,Date Modified,Date Created,Attributes`).
+Add its path under **Tools → Options → File lists** (or `file_lists` in `config.toml`) and its entries are searchable like
+any other file, e.g. the contents of a backup disk that is not connected. Create one from any search with
+**Tools → Save Results as File List…**, or `findex -efu "<query>" > backup.efu` on the command line.
+
+## Complete example
+
+```toml
+# findex configuration. Every key is optional.
+# Linux: ~/.config/findex/config.toml   Windows: %APPDATA%\findex\config.toml
+
+# Folders/drives to index (default: home folder on Linux, fixed drives on Windows)
+roots = ["/home/me", "/data"]
+exclude_paths = ["/home/me/.local/share/Steam"]
+exclude_globs = ["**/.git/objects/**"]
+exclude_hidden = false
+one_filesystem = false
+watch = true
+save_interval_secs = 300
+# junk_rules_file = "/home/me/.config/findex/junk-rules.toml"
+
+[content]
+enabled = true
+roots = []              # default: Documents and Desktop
+max_file_mb = 256
+max_text_mb = 16
+workers = 0             # 0 = max(1, cores / 4)
+read_limit_mb_s = 20
+timeout_secs = 30
+lowest_priority = true
+auto_throttle = true    # pause on Linux PSI pressure
+
+[http]
+enabled = false
+bind = "127.0.0.1:8088"
+# username = "me"
+# password_hash = "$argon2id$..."   # findex-server --hash-password
+allow_download = false
+```

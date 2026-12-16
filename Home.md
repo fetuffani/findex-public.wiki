@@ -1,1 +1,37 @@
-Welcome to the findex-public wiki!
+# findex
+
+**findex** finds files by name instantly, on Linux and Windows. It keeps a compact index of every file
+name in memory and shows results on every keystroke, even with millions of files. It is inspired by
+voidtools *Everything* and understands most of its search syntax.
+
+| | |
+|---|---|
+| ⚡ Instant name search | SIMD substring scan over an in-memory index, results pre-sorted by name, path, size and date |
+| 🔎 Rich syntax | `|` OR, `!` NOT, wildcards, `regex:`, `size:>1gb`, `dm:thisweek`, `ext:pdf;docx`, `dupe:`, … |
+| 🔄 Live | Changes on disk appear immediately (inotify / ReadDirectoryChangesW) |
+| 📄 Content search | `content:"quarterly report"` over text, Office, OpenDocument, HTML, EPUB, RTF |
+| 📊 Disk usage | Treemap, biggest folders, extension breakdown, system junk report |
+| 🧰 Many front-ends | Desktop GUI, `findex` CLI, HTTP server with web UI |
+| 🌐 Localized | English by default, Brazilian Portuguese included |
+
+## Start here
+
+1. [Installation](Installation)
+2. [Getting started](Getting-Started)
+3. [Search syntax](Search-Syntax) — the reference you'll come back to
+
+## User guide
+
+- [Desktop app](Desktop-App) — window, keyboard shortcuts, filters, themes
+- [Command line](Command-Line) — `findex` options, export formats, scripting with JSON
+- [Disk usage](Disk-Usage) — treemap and `findex du`
+- [Content search](Content-Search) — searching inside documents
+- [HTTP server](HTTP-Server) — search from a browser or phone
+- [Configuration](Configuration) — `config.toml` reference
+- [Daemon](Daemon) — `findexd`, instances, files on disk
+- [FAQ and troubleshooting](FAQ)
+
+## For contributors
+
+- [Building from source](Building-from-Source)
+- [Architecture](Architecture)

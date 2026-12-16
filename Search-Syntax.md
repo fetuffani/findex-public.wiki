@@ -1,0 +1,175 @@
+# Search syntax
+
+findex follows the *Everything* search syntax. Searches match **file and folder names** by default, are
+**case-insensitive** and ignore accents unless you ask otherwise. Invalid syntax never fails: anything
+that can't be parsed is searched as plain text.
+
+## Operators
+
+| Syntax | Meaning | Example |
+|---|---|---|
+| `a b` | AND (both) | `invoice 2026` |
+| `a \| b` | OR | `*.jpg \| *.png` |
+| `!a` | NOT | `report !draft` |
+| `< >` | grouping | `<jpg \| png> !thumb` |
+| `"a b"` | exact phrase, including spaces | `"my file"` |
+| `AND` `OR` `NOT` | word forms (only with *Allow literal operators*) | `photo OR video` |
+| `( )` | grouping (only with *Allow round bracket parentheses*) | `(jpg \| png) !thumb` |
+
+By default `|` binds tighter than space: `a b | c` means `a AND (b OR c)`, as in Everything.
+
+As in Everything, round brackets and the words AND/OR/NOT are ordinary text unless you enable them in
+Options → Search, so `Copy (2)` finds "Copy (2).txt". The same page can expand environment variables
+(`%USERPROFILE%`, `$HOME`, `${HOME}`) and turn `/` into `\` before searching.
+
+## Wildcards
+
+| | |
+|---|---|
+| `*` | any characters (not `/` or `\` when matching paths) |
+| `?` | one character |
+| `**` | any characters including path separators |
+
+With wildcards the **whole name** must match: `*.txt` matches `notes.txt`, `rep*` matches names starting with
+`rep`. `*.ext` is optimized to an extension lookup.
+
+## Modifiers
+
+Put before a term, e.g. `case:Readme`, or group them: `case:ww:Main`.
+
+| Modifier | Effect |
+|---|---|
+| `case:` / `nocase:` | match case |
+| `ww:` (`wholeword:`) | whole words only |
+| `path:` / `nopath:` | match against the full path instead of the name |
+| `file:` / `folder:` | only files / only folders |
+| `diacritics:` | `é` no longer matches `e` |
+| `regex:` | the term is a regular expression |
+| `prefix:` (`startwith:`) | name starts with |
+| `suffix:` (`endwith:`) | name ends with |
+| `whole:` | entire name equals |
+| `wildcards:` / `nowildcards:` | force wildcard interpretation on/off |
+| `soundex:` | a word of the name sounds like the term (English Soundex): `soundex:smith` finds Smyth and Schmidt |
+
+A term containing `/` or `\` automatically matches the path (`src/main`).
+
+## Functions
+
+`function:value`. Most accept comparisons and ranges (see [Values](#values)).
+
+| Function | Matches | Example |
+|---|---|---|
+| `ext:` | extension(s), `;`-separated | `ext:jpg;png;heic` |
+| `size:` | size (folders: total size of contents) | `size:>500mb` |
+| `dm:` `datemodified:` | modified date | `dm:lastweek` |
+| `dc:` `datecreated:` | created date | `dc:2025` |
+| `name:` `stem:` | name / name without extension | `stem:report` |
+| `fullpath:` `path:` | full path contains | `path:projects/web` |
+| `parent:` `infolder:` | direct children of a folder | `parent:~/Downloads` |
+| `nosubfolders:` | same as parent: | |
+| `ancestor:` | anywhere below a folder | `ancestor:/srv ext:log` |
+| `root:` | top-level entries | |
+| `depth:` `parentcount:` | folder depth | `depth:<=2` |
+| `len:` `namelength:` | name length | `len:>100` |
+| `fullpathlength:` | full path length | `fullpathlength:>255` |
+| `empty:` | empty folders / zero-byte files | `folder: empty:` |
+| `childcount:` `childfilecount:` `childfoldercount:` | direct children | `childcount:>1000` |
+| `descendantcount:` … | everything below | |
+| `attrib:` | attributes: `H` hidden, `S` system, `R` read-only, `D` directory, `L` link | `attrib:H` |
+| `type:` | `file` or `folder` | `type:folder` |
+| `dupe:` | names that occur more than once | `dupe: ext:jpg` |
+| `distinct:` / `unique:` | one per name / names that occur exactly once | |
+| `junk:` | system junk, optionally by category | `junk:caches` |
+| `content:` | text inside documents ([Content search](Content-Search)) | `content:"net revenue"` |
+
+### Macros
+
+| Macro | Extensions |
+|---|---|
+| `audio:` | mp3, flac, wav, ogg, m4a, opus, … |
+| `video:` | mp4, mkv, avi, mov, webm, … |
+| `pic:` / `image:` | jpg, png, gif, heic, webp, raw formats, … |
+| `doc:` | pdf, docx, xlsx, pptx, odt, txt, md, html, … |
+| `exe:` | exe, msi, bat, sh, appimage, … |
+| `zip:` | zip, 7z, rar, tar, gz, xz, zst, iso, … |
+
+### Controls
+
+| | |
+|---|---|
+| `sort:size` / `sort:dm` / `sort:name` / `sort:path` / `sort:extension` / `sort:attributes` / `sort:dc` / `sort:da` | result order (add `-descending` to reverse) |
+| `sortdescending:` / `sortascending:` | direction |
+| `count:50` | limit the number of results |
+
+## Values
+
+| Form | Example |
+|---|---|
+| comparison | `size:>1gb`, `size:<=10kb`, `len:=8`, `dm:!today` |
+| range | `size:1mb..10mb`, `dm:2025-01..2025-06` |
+| list | `ext:mp3;flac` |
+
+**Sizes**: `b`, `kb`, `mb`, `gb`, `tb` (1 kb = 1024 bytes), or the names `empty` (0), `tiny` (≤ 10 KB),
+`small` (≤ 100 KB), `medium` (≤ 1 MB), `large` (≤ 16 MB), `huge` (≤ 128 MB), `gigantic` (> 128 MB).
+
+**Dates**: `2026`, `2026-03`, `2026-03-14`, `14/03/2026`, `today`, `yesterday`, `thisweek`, `lastweek`,
+`thismonth`, `lastmonth`, `thisyear`, `lastyear`, `last3days`, `last2weeks`, `last6months`, month names
+(`march`).
+
+## Regular expressions
+
+Turn on **Search → Enable Regex** (`Ctrl+R`) to treat the whole search as a regular expression, or prefix
+a single term with `regex:`. Names are matched (full paths with *Match Path*), case-insensitively unless
+*Match Case* is on. The syntax is that of the Rust [`regex`](https://docs.rs/regex/latest/regex/#syntax)
+library:
+
+| Pattern | Matches |
+|---|---|
+| `.` | any character |
+| `*` `+` `?` | 0+, 1+, 0 or 1 of the previous item |
+| `{n,m}` | between n and m repetitions |
+| `^` `$` | start / end of the name |
+| `[abc]` `[^abc]` `[a-z]` | character classes |
+| `\d` `\w` `\s` | digit, word character, whitespace |
+| `a\|b` | either alternative |
+| `(…)` | group |
+
+Examples: `^IMG_\d{4}\.jpg$`, `regex:^(readme|license)(\.md)?$`. Look-around and back-references are not
+supported, which keeps every search linear-time.
+
+## Special characters
+
+To search for characters that have a meaning, quote them (`"a|b"`) or use entities:
+`&sp:` space, `&vert:` `|`, `&excl:` `!`, `&lt:` `<`, `&gt:` `>`, `&quot:` `"`, `&#N:` / `&#xH:` any code point.
+
+## Junk files
+
+Caches, temp files, thumbnails, logs, package caches, trash, build artifacts and OS metadata
+(`.DS_Store`, `Thumbs.db`) are classified as **junk** and hidden from normal results so they don't
+drown what you are looking for. Search them explicitly with `junk:` or a category:
+`junk:caches`, `junk:temp`, `junk:thumbnails`, `junk:logs`, `junk:packages`, `junk:trash`, `junk:dev`,
+`junk:os-meta`, `junk:system`. The CLI shows them with `-junk`.
+
+## File properties
+
+These read the files themselves, so findex checks them **after** every other term of the search and only
+for files of the right type. Combine them with a name, folder or extension for speed (`pic: width:>4000`).
+Values are remembered until the file changes.
+
+| Function | Files | Examples |
+|---|---|---|
+| `width:` `height:` | images | `width:>=3840`, `height:<100` |
+| `dimensions:` | images | `dimensions:1920x1080`, `dimensions:>=1920x1080` |
+| `date-taken:` `camera-maker:` `camera-model:` | photos (EXIF) | `date-taken:2024`, `camera-model:"eos r5"` |
+| `artist:` `album:` `title:` `genre:` | audio | `artist:coltrane`, `album:` (has an album) |
+| `length:` | audio | `length:>5:00`, `length:30..90` (seconds) |
+| `bitrate:` (`audio-bitrate:`) | audio | `bitrate:>=320kbps` |
+| `album-artist:` `track:` `year:` `audio-sample-rate:` `audio-channels:` | audio | `year:1959`, `audio-channels:2` |
+| `md5:` `sha1:` `sha256:` `crc32:` | any file | `sha256:ba7816bf…` (a prefix is enough) |
+| `runcount:` | files opened from findex | `runcount:>=5`, `runcount:0` (never opened) |
+| `daterun:` (`dr:`) | files opened from findex | `daterun:today`, `dr:lastweek` |
+
+## Not yet supported
+
+Other Everything 1.5 functions (`owner:`, executable version, …) are
+recognized: they match nothing and the status bar shows a warning.

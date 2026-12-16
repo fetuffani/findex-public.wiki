@@ -1,0 +1,167 @@
+# Desktop app
+
+![findex search](images/search-dark.png)
+
+## Searching
+
+Type in the search box and the results update on every keystroke. A search that is still running is
+dropped as soon as you type more. The status bar shows the number of results, how long the search took,
+and the index state (*Indexing… 182,431 files · 41.7 GB* while a scan runs, updated twice a second; *N objects indexed*, or *Built-in indexer* when the app is indexing by itself because `findexd` isn't running).
+
+When `findexd` isn't running, the app indexes by itself and keeps the index on disk: it is saved after each
+scan, every few minutes and when you quit (even in the middle of a scan), and loaded at the next start, so the
+previous results are searchable at once while the app checks for changes. During the very first scan, results
+appear as folders are read. Indexing runs at low priority so the computer stays responsive.
+
+The **filter bar** under the search box narrows results by type: Everything, Audio, Compressed,
+Documents, Executables, Folders, Pictures, Video. A filter combines with whatever you type.
+
+## Sorting
+
+Click a column header (Name, Path, Size, Date modified) to sort, and click again to reverse. Sorting is
+instant because the index keeps every order pre-computed. Folders come first.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| ↑ ↓ Page Up/Down | move the selection |
+| Enter / double-click | open |
+| Ctrl+Enter | show in folder |
+| Ctrl+C | copy full path |
+| Delete | move to trash |
+| F2 | rename (coming soon) |
+
+## Disk usage tab
+
+See [Disk usage](Disk-Usage).
+
+![disk usage](images/disk-usage.png)
+
+## Menus and shortcuts
+
+| Menu | Highlights |
+|---|---|
+| File | Open (Enter), Open Path (Ctrl+Enter), Close Window (Ctrl+W), Exit (Ctrl+Q) |
+| Edit | Copy Full Path / Name / Path, Move to Trash (Del), Rename (F2) |
+| View | Dark Theme, Status Bar, Sort By, Refresh (F5), Search / Disk usage |
+| Search | Match Case (Ctrl+I), Whole Word (Ctrl+B), Match Path (Ctrl+U), Diacritics (Ctrl+M), Regex (Ctrl+R), filters |
+| Bookmarks | Add to Bookmarks… (Ctrl+D), Organize Bookmarks… (Ctrl+Shift+B), then your bookmarks |
+| Tools | Options… (Ctrl+P) |
+| Help | Search Syntax (F1), Regex Syntax, Command Line Options, Check for Updates…, Donate, About (Ctrl+F1) |
+
+**Search history** is off by default. Turn it on in Options → History; searches you commit to (Enter, opening
+a result, or pausing for three seconds) are then suggested under the search box as you type. You can choose
+how long to keep them, how to sort them, and clear them at any time.
+
+**Selecting several results:** Ctrl+click toggles a row, Shift+click selects a range, Shift+arrow keys
+(and Shift+Home/End) extend the selection, Ctrl+A or Edit → Select All selects everything, and Edit → Invert
+Selection flips it. Open, copy, Delete and Shift+Delete then act on every selected row; the status bar shows
+how many are selected.
+
+**Advanced Search** (Search menu) is a form for people who don't know the syntax: words, an exact phrase,
+any/none of some words, a folder, extensions, files or folders, size and date ranges and text inside
+documents. It writes the equivalent query into the search box, so you can see and reuse it.
+
+**Edit → Advanced** copies the selected results as CSV or as an EFU file list (the format Everything uses),
+opens a terminal in the result's folder, or shows its Properties (Alt+Enter). Options → Results → Size format
+chooses how sizes are shown: Auto, Bytes, KB, MB or GB.
+
+**Filters** are the chips under the search box (and the list in the Search menu). Search → Add to Filters
+saves the current search as a new filter; Search → Organize Filters (Ctrl+Shift+F) renames, edits, reorders
+or deletes them. Filters live in `filters.toml` in the data folder.
+
+**Options → Home** decides what findex starts with: each match toggle, the search text, the filter and the sort
+can use the value from when you last quit or a fixed choice.
+
+**View → Preview** (Alt+P) opens a pane beside the results showing the current row: pictures, the start of
+text files, the text of PDF/Office/OpenDocument/EPUB/HTML documents (read by the same sandboxed extractor as
+content search), or a folder's contents.
+
+**View → Zoom** (Ctrl++, Ctrl+-, Ctrl+0) makes the result list larger or smaller; Options → Results sets its
+font and size. **View → Window Size** switches between small, medium and large windows.
+
+**Options → Keyboard** changes menu shortcuts: pick a command (type part of its name to filter), click the
+box below the list, press the new keys and choose *Assign*. A combination already used by another command is
+refused and the other command is named. *Restore Defaults* puts every shortcut back. The two **(Global)** entries,
+*Show window* and *Show or hide window*, work from any program, even while findex is hidden in the tray (on
+Wayland desktops, bind `findex-gui --toggle` in the system keyboard settings instead).
+
+![Keyboard options](images/options-keyboard.png)
+
+findex counts every file you open from it (**run history**, on by default), so `runcount:>=5` finds your
+most-used files and `daterun:today` the ones opened today. Options → History sets how long the history is kept
+and has a *Clear now* button.
+
+**Ctrl+C / Ctrl+X / Ctrl+V** in the results copy, cut and paste the selected files (also in the Edit and
+right-click menus). They use the system clipboard, so you can paste them into your file manager or copy files
+there and paste them into findex. A paste goes into the selected folder, or into the folder of the selected
+file; a name that already exists gets " (2)". **Ctrl+Shift+C** copies the full path as text. **Edit → Copy to
+Folder…** and **Move to Folder…** ask for a destination path and remember the last one.
+
+Starting findex again while it runs brings the existing window forward (with `-s TEXT` or a link, it runs that
+search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyboard shortcut. Tick
+*Options → General → Open a new window each time findex is started* to get separate windows instead.
+
+**Options → General** can also add findex to the Start menu / application menu, put a shortcut on the
+desktop, and add **Search with findex** to folders (Windows: right-click a folder; Linux: *Open With* on a
+folder). It opens findex searching inside that folder, the same as `findex-gui -path FOLDER`.
+
+**Links:** with *Options → General → Open findex:// links* ticked, a link such as
+`findex://search?q=report%20ext:pdf` (in a note, a wiki or a chat) opens findex with that search.
+
+A **bookmark** saves the search together with its filter and sort; pick it from the Bookmarks menu to run it
+again. Bookmarks live in `bookmarks.toml` next to `config.toml`.
+
+**Rename** (F2) asks for the new name and never overwrites an existing file. **Shift+Delete** deletes
+permanently after a confirmation; plain Delete moves to the trash.
+
+Right-clicking a result opens the same file actions. The Search toggles and View choices are remembered.
+
+![Search menu](images/search-menu.png)
+
+## Options
+
+**Tools → Options… (Ctrl+P)**:
+
+- **General**: language (or *System default*), start findex at login, check for updates on startup, run in
+  background, show tray icon.
+- **Search**: search as you type (when off, press Enter), operator precedence (`OR > AND` like Everything, or
+  `AND > OR`), hide system junk, size units in powers of 1000.
+- **Results**: folders before files, hide results when the search is empty, alternate row colour.
+
+![Options](images/options-dialog.png)
+
+## Running in the background (tray)
+
+findex sits in the system tray (notification area). **Closing the window keeps it running** there, so it
+keeps the index current and reopens instantly: click the tray icon, or use its menu (*Show findex*,
+*Search…*, *Quit*). This matches Everything's defaults (*Run in background* and *Show tray icon* on).
+
+- Start minimized to the tray with `findex-gui -startup` (useful for autostart).
+- On Linux the tray needs a StatusNotifierItem host: KDE, XFCE, Cinnamon, … have one; on GNOME install
+  the *AppIndicator and KStatusNotifierItem Support* extension. Without a tray, closing the window quits.
+- To make closing quit, untick **Options → General → Run in background**; *Show tray icon* hides the icon.
+- **Start findex at login** adds it to your session's autostart (it starts hidden in the tray).
+
+## Theme and language
+
+The ☀/☾ button switches between dark and light themes, and the choice is remembered. The language follows
+the system; to override it, start with `--lang pt-BR` or set `FINDEX_LANG`.
+
+## Command-line options
+
+| Option | |
+|---|---|
+| `-s <search>` | start with this search |
+| `--du [path]` | open the Disk usage tab, optionally at a folder |
+| `-root <dir>` | index only this folder in-process (repeatable) |
+| `-instance <name>` | connect to a named daemon instance |
+| `--theme dark\|light` | theme for this run |
+| `--lang <tag>` | interface language (`en-US`, `pt-BR`) |
+| `-startup` | start hidden in the tray |
+
+## Supporting findex
+
+findex is free. Occasionally, and never while you are typing, a small non-blocking panel offers a link
+to donate. *Maybe later* hides it for a while, *I already donated* stops it, and typing closes it.
