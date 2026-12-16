@@ -23,6 +23,10 @@ A complete commented example is at the end of this page.
 | `exclude_hidden` | `false` | skip hidden files (dotfiles on Linux, hidden attribute on Windows) |
 | `one_filesystem` | `false` | don't cross into other mounted filesystems |
 | `ntfs_fast_scan` | `true` | Windows: read NTFS drives straight from the Master File Table, which is much faster than walking folders. Needs findex to run as administrator; otherwise folders are walked |
+| `auto_include_fixed` | `true` | With no `roots` set: index fixed drives that appear later |
+| `auto_include_removable` | `false` | With no `roots` set: also index removable drives (USB sticks; mounted media on Linux) |
+| `auto_remove_offline` | `true` | Drop a drive or root from the index when it is disconnected; it is indexed again when it comes back |
+| `volume_check_secs` | `10` | How often findex checks for drives that appeared or went offline |
 | `watch` | `true` | pick up changes live |
 | `save_interval_secs` | `300` | how often the index is saved to disk |
 | `index_created` | `false` | keep creation dates for `datecreated:` / `dc:` and sorting by date created (8 bytes per entry); without it `dc:` uses the change time |
