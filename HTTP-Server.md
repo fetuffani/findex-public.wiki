@@ -71,6 +71,16 @@ Index statistics.
 
 Only when downloads are allowed, and only for paths that are in the index.
 
+## Running the server from the desktop app
+
+**Tools → Options → HTTP server** runs the server inside the desktop app, with no separate program: tick
+**Enable HTTP server**, choose the address and port, and click **Apply**. The page shows whether it is
+running and at which address. To reach it from other computers, listen on `0.0.0.0:8088` and set a user
+name and password; findex refuses to listen beyond your computer without them. The password is stored only
+as a hash.
+
+![HTTP server options](images/options-http.png)
+
 ## Searching a server from the desktop app
 
 **Tools → Connect to Server…** asks for the server address, for example `http://nas:8088`. If the server
