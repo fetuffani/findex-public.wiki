@@ -78,7 +78,7 @@ A term containing `/` or `\` automatically matches the path (`src/main`).
 | `empty:` | empty folders / zero-byte files | `folder: empty:` |
 | `childcount:` `childfilecount:` `childfoldercount:` | direct children | `childcount:>1000` |
 | `descendantcount:` … | everything below | |
-| `attrib:` | attributes: `H` hidden, `S` system, `R` read-only, `D` directory, `L` link | `attrib:H` |
+| `attrib:` `attr:` `attributes:` | [attribute letters](#attribute-letters) | `attrib:a-h` |
 | `type:` | `file` or `folder` | `type:folder` |
 | `dupe:` | names that occur more than once | `dupe: ext:jpg` |
 | `distinct:` / `unique:` | one per name / names that occur exactly once | |
@@ -91,6 +91,26 @@ was detected. Use `dm:` for the modification time stored by the filesystem.
 
 Use `file: filelist-filename:` to show only files from lists or `!filelist-filename:` to exclude all list
 entries. Both source filters accept wildcards.
+
+### Attribute letters
+
+Combine letters to require several attributes. Prefix a letter with `-` to exclude it. For example,
+`attrib:a-h` selects entries marked for archiving that are not hidden.
+
+| Letter | Attribute | Letter | Attribute |
+|---|---|---|---|
+| R | Read-only | A | Archive |
+| H | Hidden | S | System |
+| D | Directory | L | Reparse point or symbolic link |
+| T | Temporary | P | Sparse |
+| C | Compressed | O | Offline |
+| I | Not content indexed | E | Encrypted |
+| N | No other supported attributes | | |
+
+The [attribute letters](https://www.voidtools.com/en-uk/support/everything/command_line_interface/) map
+to [Windows file attributes](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants).
+EFU lists carry these flags on any platform. On Unix, `P` means the file uses fewer allocated bytes
+than its logical length, which can also occur on a compressed filesystem.
 
 ### Macros
 

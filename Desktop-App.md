@@ -33,7 +33,7 @@ Click it again to reverse the order. The app remembers the columns and the last 
 - **Size on Disk**, **Owner**, media properties and hashes are read on demand. They can take a moment
   on slow or network drives. The **Hashes** submenu offers CRC-32 and SHA-256 for files up to 1 GiB.
 
-Attributes use the letters R for read-only, H for hidden, S for system, D for folder, O for offline and L for link.
+The Attributes column uses [attribute letters](Search-Syntax#attribute-letters). For example, RH means read-only and hidden.
 
 ![All columns](images/columns.png)
 
