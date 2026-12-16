@@ -32,7 +32,13 @@ in the same [syntax](Search-Syntax) as in the GUI (quote it for the shell when n
 ## Columns
 
 By default only the full path is printed. Add columns with `-name`, `-path`, `-full-path`, `-ext`, `-size`,
-`-dm` (date modified), `-dc` (date created), `-attributes`.
+`-dm` (date modified), `-dc` (date created), `-rc` (when the index observed a change), `-attributes`,
+`-file-list-filename` or `-file-list-full-path`.
+
+```sh
+findex -rc -name -sort rc-descending rc:today
+findex -file-list-filename -full-path "file: filelist-filename:*.efu"
+```
 
 ## Output formats
 

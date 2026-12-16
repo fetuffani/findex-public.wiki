@@ -18,13 +18,22 @@ Documents, Executables, Folders, Pictures, Video. A filter combines with whateve
 
 ## Columns
 
-**View → Columns** shows or hides Size, Date modified, Extension, Type, Attributes, Date created, Date
-accessed, Files and Folders (what a folder directly contains), Run Count and Date Run (how often and when you
-opened a result from findex), Size on Disk, Dimensions, Length, Title, Artist, Album, Bitrate (kbps), Sample rate (Hz), Channels, Year, Genre, Track, Comment, CRC-32 and SHA-256 (files up to 1 GB) and Owner. Click a column header to
-sort by it (not yet Size on Disk). The last six are read from the files while the results are shown, so they
-can take a moment on slow or network drives; they are only read while one of them is visible. Attributes use Everything's letters: R read-only, H hidden,
-S system, D folder, O offline, L link. Date created and Date accessed need those dates indexed (Options →
-Indexes).
+Choose the fields to display under **View → Columns**. Click a sortable header to order results.
+Click it again to reverse the order. The app remembers the columns and the last sort between sessions.
+
+- **File details** include Size, Date modified, Extension, Type, Attributes, Date created and Date accessed.
+  Enable creation and access dates under Options → Indexes. Folder Size includes all descendants.
+  Files and Folders count direct children.
+- **Date Recently Changed** shows when findex detected a creation, edit or rename. The initial scan leaves
+  it blank. Turn tracking on or off in Options → Indexes. Use `rc:today` to find changes observed today, including older files that you moved today.
+- **File lists** contains **File List Filename** and **File List Full Path**. Both show the source EFU. They are blank for live disk entries.
+- **Run History** contains **Run Count** and **Date Run**. They track how often and when you opened a result from findex.
+- **Media** includes Dimensions, Length, Title, Artist, Album, Bitrate (kbps), Sample rate (Hz), Channels,
+  Year, Genre, Track and Comment.
+- **Size on Disk**, **Owner**, media properties and hashes are read on demand. They can take a moment
+  on slow or network drives. The **Hashes** submenu offers CRC-32 and SHA-256 for files up to 1 GiB.
+
+Attributes use the letters R for read-only, H for hidden, S for system, D for folder, O for offline and L for link.
 
 ![All columns](images/columns.png)
 

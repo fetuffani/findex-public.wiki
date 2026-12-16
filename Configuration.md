@@ -30,6 +30,7 @@ A complete commented example is at the end of this page.
 | `watch` | `true` | pick up changes live |
 | `save_interval_secs` | `300` | how often the index is saved to disk |
 | `index_created` | `false` | keep creation dates for `datecreated:` / `dc:` and sorting by date created (8 bytes per entry); without it `dc:` uses the change time |
+| `index_recent_changes` | `true` | keep the latest change times for up to 65,536 entries. Turning this off discards stored times when the indexer restarts. |
 | `index_accessed` | `false` | keep access dates for `dateaccessed:` / `da:` and sorting by date accessed (8 bytes per entry) |
 | `index_file` | *(empty)* | where the index database is stored; empty = `index.fdx` in the data folder |
 | `rescan_daily_at` | none | Full rescan every day at this local time, e.g. `"03:00"` (Options → Indexes → Full rescan). Useful with `watch = false` or for drives that change while findex is closed |
@@ -112,7 +113,7 @@ the most specific category wins, and everything inside a junk folder inherits it
 | `FINDEX_LANG` | interface language (`en-US`, `pt-BR`) |
 | `FINDEX_LOG` | log filter, e.g. `findexd=debug` |
 
-The desktop app edits `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime` and `index_file` from **Tools → Options → Indexes**.
+The desktop app edits `index_recent_changes`, `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime` and `index_file` from **Tools → Options → Indexes**.
 Saving there rewrites `config.toml` (comments in the file are not kept). Changes apply the next time the
 indexer starts; **Force rebuild** rescans everything now.
 

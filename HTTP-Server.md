@@ -54,14 +54,17 @@ proxy such as Caddy or nginx) on untrusted networks.
 |---|---|
 | `q` | search, same [syntax](Search-Syntax) |
 | `offset`, `count` | paging |
-| `sort` | `name`, `path`, `size`, `dm`, `extension`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, `dimensions`, `length`, `title`, `artist`, `album`, `sizeondisk`, `owner`, `bitrate`, `samplerate`, `channels`, `year`, `genre`, `track`, `comment`, with optional `-descending` |
+| `sort` | `name`, `path`, `size`, `dm`, `extension`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, `dimensions`, `length`, `title`, `artist`, `album`, `sizeondisk`, `owner`, `bitrate`, `samplerate`, `channels`, `year`, `genre`, `track`, `comment`, `rc`, `filelistfilename`, `filelistfullpath`, with optional `-descending` |
+| `ascending` | `true` or `false` to override the direction suffix |
 
 ```sh
 curl -u me:secret 'http://127.0.0.1:8088/api/search?q=ext:pdf&count=5&sort=size-descending'
 ```
 
 Returns the same envelope as `findex -json` (total, elapsed time and results). Each result also carries
-`mtime_ns`, `ctime_ns` and `flags`, the exact values the desktop app uses when it searches this server.
+`mtime_ns`, `ctime_ns`, `btime_ns`, `atime_ns`, `recently_changed_ns`, `file_list` and `flags`.
+Unknown recent changes have value 0. The file list field contains the source EFU path or null.
+The response reports the effective `sort` and `ascending`, including any query override.
 
 ### `GET /api/stats`
 

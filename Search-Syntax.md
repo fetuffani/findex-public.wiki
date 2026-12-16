@@ -63,6 +63,9 @@ A term containing `/` or `\` automatically matches the path (`src/main`).
 | `size:` | size (folders: total size of contents) | `size:>500mb` |
 | `dm:` `datemodified:` | modified date | `dm:lastweek` |
 | `dc:` `datecreated:` | created date | `dc:2025` |
+| `rc:` `date-recently-changed:` | time findex detected a change | `rc:last2days` |
+| `filelist-filename:` | name of the source EFU | `filelist-filename:backup.efu` |
+| `filelist-full-path:` | path of the source EFU | `filelist-full-path:/archives/` |
 | `name:` `stem:` | name / name without extension | `stem:report` |
 | `fullpath:` `path:` | full path contains | `path:projects/web` |
 | `parent:` `infolder:` | direct children of a folder | `parent:~/Downloads` |
@@ -82,6 +85,13 @@ A term containing `/` or `\` automatically matches the path (`src/main`).
 | `junk:` | system junk, optionally by category | `junk:caches` |
 | `content:` | text inside documents ([Content search](Content-Search)) | `content:"net revenue"` |
 
+The initial scan establishes a baseline. `rc:` finds the most recent 65,536 changed entries still in the
+index. A rescan detects files added or edited while findex was closed. Their date is when the change
+was detected. Use `dm:` for the modification time stored by the filesystem.
+
+Use `file: filelist-filename:` to show only files from lists or `!filelist-filename:` to exclude all list
+entries. Both source filters accept wildcards.
+
 ### Macros
 
 | Macro | Extensions |
@@ -97,7 +107,7 @@ A term containing `/` or `\` automatically matches the path (`src/main`).
 
 | | |
 |---|---|
-| `sort:size` / `sort:dm` / `sort:name` / `sort:path` / `sort:extension` / `sort:attributes` / `sort:dc` / `sort:da` | result order (add `-descending` to reverse) |
+| `sort:size` / `sort:dm` / `sort:name` / `sort:path` / `sort:extension` / `sort:attributes` / `sort:dc` / `sort:da` / `sort:rc` / `sort:filelist-filename` / `sort:filelist-full-path` | result order (add `-descending` to reverse) |
 | `sortdescending:` / `sortascending:` | direction |
 | `count:50` | limit the number of results |
 
