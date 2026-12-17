@@ -248,3 +248,17 @@ keyboard work as in the list: Left and Right move one tile, Up and Down one row.
 remembered.
 
 ![Large thumbnails](images/thumbnails.png)
+
+## File List Editor
+
+Open **Tools → File List Editor…** and enter a path ending in `.efu` or `.csv`. An existing
+file must contain a `Filename` header. A new file starts with the standard EFU headers.
+
+- Add a path by typing it in **Path in the list** and choosing **Add**.
+- Select an entry, edit its path and choose **Update Entry**. The size, dates, attributes and any
+  additional columns stay with that entry.
+- Choose **Remove Entry** to remove the selected entry. These changes apply only to the list.
+- Choose **Save** to write the list. Use **Options → File lists** to add it to your index.
+
+The editor supports UTF-8 file lists up to 64 MiB and 500,000 entries. It leaves a file alone if it detects that another
+application changed it while the editor was open.
