@@ -40,6 +40,7 @@ findex -rc -name -sort rc-descending rc:today
 findex -file-list-filename -full-path "file: filelist-filename:*.efu"
 findex -root ./reports -name "authors:ana pages:>5 sort:word-count-descending"
 findex -root ./apps -name "product-name:orchard sort:file-version-descending"
+findex -root ./photos -full-path "pic: sort:date-taken-descending"
 ```
 
 With `-root`, the CLI can read [document metadata](Search-Syntax#document-properties) and

@@ -21,14 +21,18 @@ Documents, Executables, Folders, Pictures, Video. A filter combines with whateve
 Choose the fields to display under **View → Columns**. Click a sortable header to order results.
 Click it again to reverse the order. The app remembers the columns and the last sort between sessions.
 
-- **File details** include Size, Date modified, Extension, Type, Attributes, Date created and Date accessed.
+- **Full Path** includes both the parent path and filename. Sorting uses each path component in turn.
+  Use **Path** to keep files with the same parent together. **Type** shows the Windows file association
+  when available, with a localized label based on the extension as a fallback.
+- **Dates** contains Date Modified, Date Created, Date Accessed and Date Recently Changed.
   Enable creation and access dates under Options → Indexes. Folder Size includes all descendants.
   **Folder Contents → Files** and **Folders** count direct children.
 - **Date Recently Changed** shows when findex detected a creation, edit or rename. The initial scan leaves
   it blank. Turn tracking on or off in Options → Indexes. Use `rc:today` to find changes observed today, including older files that you moved today.
 - **File lists** contains **File List Filename** and **File List Full Path**. Both show the source EFU. They are blank for live disk entries.
 - **Run History** contains **Run Count** and **Date Run**. They track how often and when you opened a result from findex.
-- **Media** includes Dimensions, Length, Title, Artist, Album, Bitrate (kbps), Sample rate (Hz), Channels,
+- **Images** shows Dimensions, Width, Height and EXIF fields for Date Taken, Camera Maker and Camera Model.
+- **Media** includes Length, Title, Artist, Album, Album Artist, Bitrate (kbps), Sample rate (Hz), Channels,
   Year, Genre, Track and Comment.
 - **Documents** contains Authors, Company, Copyright, Description, Page Count, Word Count, Subject and
   Keywords. Enable **Media → Title** to show the titles of both documents and audio files. Try
@@ -38,7 +42,8 @@ Click it again to reverse the order. The app remembers the columns and the last 
   Name for [Windows files](Search-Syntax#windows-version-information). You can also toggle Company,
   Description, Copyright and Comment here. Each of those columns is shared with Documents or Media.
 - **Size on Disk**, **Owner**, media and document properties, and hashes are read on demand. They can take a moment
-  on slow or network drives. The **Hashes** submenu offers CRC-32 and SHA-256 for files up to 1 GiB.
+  on slow or network drives. The **Hashes** submenu offers sortable CRC-32, MD5, SHA-1 and SHA-256
+  columns for files up to 1 GiB. Narrow the search before sorting to reduce disk reads.
 
 Scroll horizontally when you select more columns than fit. Names and paths appear first while the app
 loads details for visible rows. You can change columns without losing your selection.

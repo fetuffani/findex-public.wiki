@@ -79,7 +79,9 @@ A term containing `/` or `\` automatically matches the path (`src/main`).
 | `childcount:` `childfilecount:` `childfoldercount:` | direct children | `childcount:>1000` |
 | `descendantcount:` … | everything below | |
 | `attrib:` `attr:` `attributes:` | [attribute letters](#attribute-letters) | `attrib:a-h` |
-| `type:` | `file` or `folder` | `type:folder` |
+| `type:` | `file`, `folder` or a type label | `type:folder` |
+| `type-name:` | display name of the type, even for a file list entry | `type-name:*pdf*` |
+| `full-path:` | path including the filename | `full-path:archive/report` |
 | `dupe:` | names that occur more than once | `dupe: ext:jpg` |
 | `distinct:` / `unique:` | one per name / names that occur exactly once | |
 | `junk:` | system junk, optionally by category | `junk:caches` |
@@ -127,7 +129,7 @@ than its logical length, which can also occur on a compressed filesystem.
 
 | | |
 |---|---|
-| `sort:size` / `sort:dm` / `sort:name` / `sort:path` / `sort:extension` / `sort:attributes` / `sort:dc` / `sort:da` / `sort:rc` / `sort:filelist-filename` / `sort:filelist-full-path` | result order (add `-descending` to reverse) |
+| `sort:size` / `sort:dm` / `sort:name` / `sort:path` / `sort:full-path` / `sort:type` / `sort:extension` / `sort:attributes` / `sort:dc` / `sort:da` / `sort:rc` / `sort:filelist-filename` / `sort:filelist-full-path` | result order (add `-descending` to reverse) |
 | `sortdescending:` / `sortascending:` | direction |
 | `count:50` | limit the number of results |
 
@@ -212,6 +214,10 @@ Values are remembered until the file changes.
 | `md5:` `sha1:` `sha256:` `crc32:` | any file | `sha256:ba7816bf…` (a prefix is enough) |
 | `runcount:` | files opened from findex | `runcount:>=5`, `runcount:0` (never opened) |
 | `daterun:` (`dr:`) | files opened from findex | `daterun:today`, `dr:lastweek` |
+
+Each property above can also be used as a sort key, for example `pic: sort:width-descending` or
+`camera-maker:canon sort:date-taken`. Sorting by hash reads files up to 1 GiB. A hash filter such as
+`sha256:ba7816bf` can still match a larger file. Combining the filter with a name or path saves work.
 
 ### Windows version information
 

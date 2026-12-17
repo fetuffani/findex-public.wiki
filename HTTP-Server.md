@@ -54,7 +54,7 @@ proxy such as Caddy or nginx) on untrusted networks.
 |---|---|
 | `q` | search, same [syntax](Search-Syntax) |
 | `offset`, `count` | paging |
-| `sort` | `name`, `path`, `size`, `dm`, `extension`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, `dimensions`, `length`, `title`, `artist`, `album`, `sizeondisk`, `owner`, `bitrate`, `samplerate`, `channels`, `year`, `genre`, `track`, `comment`, `rc`, `filelistfilename`, `filelistfullpath`, `authors`, `company`, `copyright`, `description`, `pagecount`, `wordcount`, `subject`, `keywords`, `fileversion`, `productversion`, `productname`, `originalfilename`, `internalname`, with optional `-descending` |
+| `sort` | `name`, `path`, `fullpath`, `size`, `dm`, `extension`, `type`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, `dimensions`, `length`, `title`, `artist`, `album`, `sizeondisk`, `owner`, `bitrate`, `samplerate`, `channels`, `year`, `genre`, `track`, `comment`, `rc`, `filelistfilename`, `filelistfullpath`, `authors`, `company`, `copyright`, `description`, `pagecount`, `wordcount`, `subject`, `keywords`, `fileversion`, `productversion`, `productname`, `originalfilename`, `internalname`, `width`, `height`, `datetaken`, `cameramaker`, `cameramodel`, `albumartist`, `crc32`, `md5`, `sha1`, `sha256`, with optional `-descending` |
 | `ascending` | `true` or `false` to override the direction suffix |
 
 ```sh
