@@ -121,6 +121,7 @@ instant because the index keeps every order pre-computed. Folders come first.
 double-click the Path column, and close the window after you open a result. F2 selects the filename
 before the extension by default. Size and date columns initially sort largest or newest first.
 **Result list focus** controls what arrow keys do at either end of the list.
+Enable **Auto-scroll while dragging** to scroll when you drag past an edge of the results.
 
 ## Disk usage tab
 
@@ -230,6 +231,8 @@ Right-clicking a result opens the same file actions. The Search toggles and View
   `AND > OR`), hide system junk, size units in powers of 1000.
 - **Results**: folders before files, hide results when the search is empty, and file and keyboard actions.
 - **View**: alternate row colours, row hover, and search-term highlighting.
+- **Indexes**: use **Browse** next to **Database location** to choose the folder for the index file.
+  Apply saves the path, and the indexer uses it on the next start.
 - **Exclude**: add, edit, or remove excluded folders. Enter one wildcard per line in the file pattern fields.
   Include patterns restrict files while findex keeps scanning folders. Disable the exclude list to keep its
   entries for later. Hidden and system attribute filters have separate controls. Restart the indexer to
