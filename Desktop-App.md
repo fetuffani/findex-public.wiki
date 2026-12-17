@@ -52,6 +52,10 @@ Click it again to reverse the order. The app remembers the columns and the last 
 Scroll horizontally when you select more columns than fit. Names and paths appear first while the app
 loads details for visible rows. You can change columns without losing your selection.
 
+The app updates the results as the index changes. Your current rows stay visible while the replacement
+rows load. The selection stays in place when the cached results are unchanged, and the search time
+shows how long the last submitted search took.
+
 The Attributes column uses [attribute letters](Search-Syntax#attribute-letters). For example, RH means read-only and hidden.
 
 ![All columns](images/columns.png)
