@@ -86,6 +86,12 @@ Terminal here = gnome-terminal --working-directory "%p"
 
 ![Custom command in the right-click menu](images/context-menu.png)
 
+## Result appearance
+
+**Tools → Options → View** controls alternate row colours, the background of the row under the pointer,
+and search-term highlighting. With highlighting enabled, local searches and compatible HTTP servers
+underline literal matches in filenames and paths. Slint handles display buffering.
+
 ## Colors
 
 **Tools → Options → Colors** changes the result list colours of the current theme: text, background,
