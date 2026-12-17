@@ -169,6 +169,14 @@ Folder…** and **Move to Folder…** remember the last destination. Enter a pat
 to open the folder list. Click a folder to open it, use **Up** to go to its parent, or use **Locations**
 to start from your home folder or another filesystem root. Choose **Copy** or **Move** to start the transfer.
 
+When a destination name is occupied, choose **Keep Both**, **Skip**, or **Stop Transfer**. The
+progress strip shows how many items have been processed and the bytes copied for the current item.
+**Stop Transfer** leaves completed items in place.
+
+**Edit → Undo Copy or Move** reverses the most recent transfer in this session. It sends copied
+items to the trash and moves relocated items back. An edited destination or occupied original
+path pauses undo and leaves those items in place.
+
 Starting findex again while it runs brings the existing window forward (with `-s TEXT` or a link, it runs that
 search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyboard shortcut. Tick
 *Options → General → Open a new window each time findex is started* to get separate windows instead.
