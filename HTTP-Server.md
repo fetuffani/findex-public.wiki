@@ -55,10 +55,15 @@ proxy such as Caddy or nginx) on untrusted networks.
 | `q` | search, same [syntax](Search-Syntax) |
 | `offset`, `count` | paging |
 | `sort` | `name`, `path`, `fullpath`, `size`, `dm`, `extension`, `type`, `attributes`, `dc`, `da`, `childfiles`, `childfolders`, `runcount`, `daterun`, `dimensions`, `length`, `title`, `artist`, `album`, `sizeondisk`, `owner`, `bitrate`, `samplerate`, `channels`, `year`, `genre`, `track`, `comment`, `rc`, `filelistfilename`, `filelistfullpath`, `authors`, `company`, `copyright`, `description`, `pagecount`, `wordcount`, `subject`, `keywords`, `fileversion`, `productversion`, `productname`, `originalfilename`, `internalname`, `width`, `height`, `datetaken`, `cameramaker`, `cameramodel`, `albumartist`, `crc32`, `md5`, `sha1`, `sha256`, with optional `-descending` |
+| `ascending` | `true` or `false` to override the direction suffix |
+| `properties` | optional comma-separated names for derived metadata columns |
 
 `sort` also accepts a Windows property name such as `System.Category` or an alias such as `rating`.
-The server evaluates named property filters and sorts using its own filesystem.
-| `ascending` | `true` or `false` to override the direction suffix |
+The server evaluates named property filters and sorts using its own filesystem. Add
+`properties=width,height,type` to request values for those columns. The response includes a
+`properties` object on each result, with absent values omitted. A property request accepts up to
+64 fields and returns up to 16 rows. Standard column names and shell property aliases work with
+downloads disabled. Other named shell fields use the file-download permission.
 
 ```sh
 curl -u me:secret 'http://127.0.0.1:8088/api/search?q=ext:pdf&count=5&sort=size-descending'
