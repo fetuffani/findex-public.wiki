@@ -249,6 +249,13 @@ remembered.
 
 ![Large thumbnails](images/thumbnails.png)
 
+## Startup index
+
+In **Options → General → Startup index**, choose **File list** and enter the path to an EFU or CSV
+file. The next launch uses an in-memory index of that list and follows changes to it. If the file is
+temporarily unavailable, the results stay empty until it becomes available. The regular database is
+kept for when you switch back to **Local database**.
+
 ## File List Editor
 
 Open **Tools → File List Editor…** and enter a path ending in `.efu` or `.csv`. An existing
