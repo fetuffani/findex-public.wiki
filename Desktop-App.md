@@ -165,7 +165,9 @@ and has a *Clear now* button.
 right-click menus). They use the system clipboard, so you can paste them into your file manager or copy files
 there and paste them into findex. A paste goes into the selected folder, or into the folder of the selected
 file; a name that already exists gets " (2)". **Ctrl+Shift+C** copies the full path as text. **Edit → Copy to
-Folder…** and **Move to Folder…** ask for a destination path and remember the last one.
+Folder…** and **Move to Folder…** remember the last destination. Enter a path or click **Browse…**
+to open the folder list. Click a folder to open it, use **Up** to go to its parent, or use **Locations**
+to start from your home folder or another filesystem root. Choose **Copy** or **Move** to start the transfer.
 
 Starting findex again while it runs brings the existing window forward (with `-s TEXT` or a link, it runs that
 search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyboard shortcut. Tick
