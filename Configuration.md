@@ -15,6 +15,11 @@ A complete commented example is at the end of this page.
 
 ## Index
 
+Edit the `roots` list in **Tools → Options → Folders**. Add an existing folder by path or select
+a configured entry and click **Remove**. **Apply** saves the list for the next indexer start. An empty
+list uses the automatic roots. **Update selected folder** and **Update all folders** rescan roots
+in the active index. When using a separate daemon, run the matching daemon build for selected-folder updates.
+
 | Key | Default | |
 |---|---|---|
 | `roots` | home folder (Linux), all fixed drives (Windows) | folders to index |
