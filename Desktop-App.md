@@ -112,9 +112,15 @@ instant because the index keeps every order pre-computed. Folders come first.
 | ↑ ↓ Page Up/Down | move the selection |
 | Enter / double-click | open |
 | Ctrl+Enter | show in folder |
-| Ctrl+C | copy full path |
+| Ctrl+C | copy selected files |
+| Ctrl+Shift+C | copy full paths as text |
 | Delete | move to trash |
-| F2 | rename (coming soon) |
+| F2 | rename |
+
+**Tools → Options → Results** can wrap copied paths in double quotes, open the containing folder when you
+double-click the Path column, and close the window after you open a result. F2 selects the filename
+before the extension by default. Size and date columns initially sort largest or newest first.
+**Result list focus** controls what arrow keys do at either end of the list.
 
 ## Disk usage tab
 
