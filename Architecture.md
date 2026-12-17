@@ -21,6 +21,8 @@ In short:
   index, and searches never take a lock.
 - **Columnar index**: names in two contiguous arenas (original and case-folded), parallel columns for size,
   date and flags, and pre-sorted orders, so sorting a result set costs nothing.
+  Descendant counts, depth data and cached directory paths use space proportional to the number of
+  folders. Change time can share another timestamp column when their values match.
 - **Queries** are parsed tolerantly, rewritten (`*.ext` → extension lookup), ordered by cost and evaluated
   in parallel 64k-entry blocks.
 - **Isolation**: document parsers run in separate low-priority processes.
