@@ -62,6 +62,16 @@ The Attributes column uses [attribute letters](Search-Syntax#attribute-letters).
 
 ![All columns](images/columns.png)
 
+## Window size and zoom
+
+Choose **View → Window Size → Auto-fit** to resize for the current results and available screen space.
+**View → Zoom** changes the font size in Details. Hold **Ctrl** and scroll over the results to change
+that zoom, or use **Ctrl+0** to reset it.
+
+**View → On Top** remembers **Never**, **Always**, or **While Searching**. While Searching keeps
+the window above others until the search you submitted finishes. Window stacking depends on the
+desktop environment.
+
 ## Right-click menu
 
 **Tools → Options → Context menu** hides entries you do not use and adds your own commands to the right-click
