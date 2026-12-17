@@ -258,6 +258,13 @@ kept for when you switch back to **Local database**.
 
 ## File List Editor
 
+Use your file manager’s **Open With** menu to open an EFU in findex. It opens a separate File list
+index for that file. Use **Options → General → Offer findex for opening EFU file lists** to control the
+per-user registration. To open a list from a terminal, run `findex-gui --file-list ./archive.efu`.
+The setup uses [Windows Open With registration](https://learn.microsoft.com/en-us/windows/win32/shell/how-to-include-an-application-on-the-open-with-dialog-box)
+and [Linux desktop entry MIME associations](https://specifications.freedesktop.org/mime-apps/latest/associations).
+
+
 Open **Tools → File List Editor…** and enter a path ending in `.efu` or `.csv`. An existing
 file must contain a `Filename` header. A new file starts with the standard EFU headers.
 
