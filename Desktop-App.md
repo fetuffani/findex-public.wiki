@@ -228,7 +228,12 @@ Right-clicking a result opens the same file actions. The Search toggles and View
   background, show tray icon.
 - **Search**: search as you type (when off, press Enter), operator precedence (`OR > AND` like Everything, or
   `AND > OR`), hide system junk, size units in powers of 1000.
-- **Results**: folders before files, hide results when the search is empty, alternate row colour.
+- **Results**: folders before files, hide results when the search is empty, and file and keyboard actions.
+- **View**: alternate row colours, row hover, and search-term highlighting.
+- **Exclude**: add, edit, or remove excluded folders. Enter one wildcard per line in the file pattern fields.
+  Include patterns restrict files while findex keeps scanning folders. Disable the exclude list to keep its
+  entries for later. Hidden and system attribute filters have separate controls. Restart the indexer to
+  apply changes.
 
 ![Options](images/options-dialog.png)
 
