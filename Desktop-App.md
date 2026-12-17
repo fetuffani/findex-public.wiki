@@ -41,6 +41,10 @@ Click it again to reverse the order. The app remembers the columns and the last 
 - **Version Information** shows File Version, Product Version, Product Name, Original Filename and Internal
   Name for [Windows files](Search-Syntax#windows-version-information). You can also toggle Company,
   Description, Copyright and Comment here. Each of those columns is shared with Documents or Media.
+- **File Properties** shows Kind, Perceived Type, Content Type, Rating, Category and Last Author.
+  Use **Choose Properties…** in that submenu to add up to 16 comma-separated property names, such as
+  `System.FileName, System.Document.Template`. Click headers to sort and clear the list to remove the
+  custom columns. See [file property searches](Search-Syntax#named-file-properties).
 - **Size on Disk**, **Owner**, media and document properties, and hashes are read on demand. They can take a moment
   on slow or network drives. The **Hashes** submenu offers sortable CRC-32, MD5, SHA-1 and SHA-256
   columns for files up to 1 GiB. Narrow the search before sorting to reduce disk reads.

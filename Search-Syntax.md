@@ -219,6 +219,18 @@ Each property above can also be used as a sort key, for example `pic: sort:width
 `camera-maker:canon sort:date-taken`. Sorting by hash reads files up to 1 GiB. A hash filter such as
 `sha256:ba7816bf` can still match a larger file. Combining the filter with a name or path saves work.
 
+### Named file properties
+
+Search with `kind:pictures`, `content-type:image/jpeg`, `rating:>=4`, `category:finance` or
+`last-author:ana`. Rating uses a six-point scale from 0 to 5. A missing rating leaves the cell blank.
+Use `property:System.Category=finance` for an explicit property name or `property:System.Category` to
+find items with a value. You can also write `prop:`. Quote values that contain spaces.
+
+Use `sort:System.Category` or `sort:rating-descending` to order results. Windows reads the available
+fields through its property handlers. File type, some filesystem fields, and supported embedded document
+and media fields are available on both platforms. The set of properties depends on the file and the
+installed handlers. [Windows Property System](https://learn.microsoft.com/en-us/windows/win32/properties/windows-properties-system)
+
 ### Windows version information
 
 Use `file-version: sort:file-version-descending` to list files with a version, newest number first. A version
