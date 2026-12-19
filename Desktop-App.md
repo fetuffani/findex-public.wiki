@@ -122,6 +122,7 @@ double-click the Path column, and close the window after you open a result. F2 s
 before the extension by default. Size and date columns initially sort largest or newest first.
 **Result list focus** controls what arrow keys do at either end of the list.
 Enable **Auto-scroll while dragging** to scroll when you drag past an edge of the results.
+Large selections load their rows in the background for file operations and status-bar size totals.
 
 ## Disk usage tab
 
