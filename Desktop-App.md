@@ -74,8 +74,12 @@ desktop environment.
 
 ## Right-click menu
 
-**Tools → Options → Context menu** hides entries you do not use and adds your own commands to the right-click
-menu of results, one per line as `Name = command`:
+**Tools → Options → Context menu** sets each built-in entry to Always, With Shift, or Hidden. Hold Shift while
+right-clicking a result to include Shift-only entries. Open can be configured separately for folders and files.
+Explore opens a folder or reveals a file in the system file manager. Explore Path opens the parent folder.
+Enter a replacement command beside an action
+or clear the field to restore its default behavior. The replacement command receives the right-clicked result. Additional commands appear at the end of the menu,
+one per line as `Name = command`:
 
 ```
 Open in VS Code = code "%1"
