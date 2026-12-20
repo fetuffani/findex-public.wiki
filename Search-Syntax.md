@@ -149,6 +149,66 @@ than its logical length, which can also occur on a compressed filesystem.
 `thismonth`, `lastmonth`, `thisyear`, `lastyear`, `last3days`, `last2weeks`, `last6months`, month names
 (`march`).
 
+## Formulas and property substitution
+
+### Formulas in numeric values
+
+A numeric function value may be an arithmetic formula: `+`, `-`, `*`, `/` (integer division), `%` and
+round brackets, with unary `-`. Operands are plain numbers or numbers with units, evaluated to an exact
+number. Division by zero, overflow and malformed formulas produce a warning and match nothing.
+
+| Example | Meaning |
+|---|---|
+| `size:>(10mb+512kb)` | larger than 10.5 MB |
+| `size:>=1mb*5` | at least 5 MB (`*` binds tighter than `+`) |
+| `width:>=1920/2` | at least 960 pixels wide |
+| `size:<(5mb-1kb)` | subtraction needs round brackets: `1mb-5mb` is the range syntax |
+
+Formulas work for sizes, counts (`len:`, `depth:`, `childcount:`, …) and numeric file properties (`width:`,
+`height:`, `pagecount:`, `year:`, `length:` in seconds, …). Dates, hashes and `dimensions:` take no formulas.
+Leave round brackets unquoted (they stay inside the term when it starts with such a function) or quote the whole
+value. Spaces end the term, so use none inside a formula. Bit operators and shifts are not supported.
+
+### Comparing properties of the same file: `$name:`
+
+In a numeric value, `$name:` stands for the same file's own value of that property, so you can compare two
+properties. The formula after the optional operator (`=`, `!=`, `<`, `<=`, `>`, `>=`; default `=`) may mix
+`$name:` operands, constants and arithmetic:
+
+- `width:>$height:` landscape images
+- `width:>=$height:*3/2` images at least 1.5 times wider than tall
+- `file:size:<$sizeondisk:` files smaller than the space they use (when the property is available)
+- `file:dm:>$dc:` modified after they were created (dates compare as nanosecond numbers)
+
+Supported `$name:` operands: `size`, `sizeondisk`, `len`/`namelength`, `fullpathlength`, `depth`/`parentcount`,
+`childcount`, `childfilecount`, `childfoldercount`, `descendantcount`, `descendantfilecount`,
+`descendantfoldercount`, `inode`, `dev`, `dm`/`datemodified`, `dc`/`datecreated`, `da`/`dateaccessed` (when
+access times are indexed), `datechanged`, `datetaken`, `daterun`/`dr`, `runcount`, `width`, `height`,
+`pagecount`, `wordcount`, `length`, `bitrate`, `track`, `year`, `audiosamplerate`, `audiochannels`. A file
+without the property never matches. An unknown name is a warning. A value list (`;`) cannot hold `$name:`.
+Property operands read the files, like any property function, so put cheap terms first.
+
+### Substituting text: `$name:` in a name or path term
+
+In an ordinary text term (also with `name:`, `stem:`, `path:`, `whole:`, `case:` …), `$name:` is replaced
+for each file by that file's own value before matching. Matching is a substring match unless you add
+`whole:`, `prefix:`, `suffix:` or leading/trailing `*`.
+
+| Substitution | Value |
+|---|---|
+| `$name:` | file name with extension |
+| `$stem:` | file name without extension |
+| `$ext:`, `$extension:` | extension without the dot (no match for files without one) |
+| `$path:`, `$parent-path:` | full path of the containing folder |
+| `$parent-name:` | name of the containing folder |
+| `$fullpath:` | full path of the file |
+| `$size:` | size in bytes |
+
+Examples: `file:whole:stem:$parent-name:` (stem equals the folder name), `stem:.$ext:` (stem ends with its own
+extension, as in `a.txt.txt`), `path:$path:/readme` (the term is matched against the full path).
+Only leading and trailing `*` are allowed around a substitution. `$` followed by anything else (`$HOME`,
+`cash$foo:bar`) stays literal.
+
 ## Regular expressions
 
 Turn on **Search → Enable Regex** (`Ctrl+R`) to treat the whole search as a regular expression, or prefix

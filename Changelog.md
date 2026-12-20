@@ -8,6 +8,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 - Options → Colors edits Highlighted, Current sort (and highlighted), Selected (highlighted) and Inactive selected
   colours with a palette picker, live samples and validation of hex input.
 - Options → Apply is enabled only while a setting differs from the saved state.
+- Search formulas (`size:>(10mb+512kb)`, `width:>$height:*3/2`) and per-file `$name:` substitution in text terms (`stem:$parent-name:`).
 - Search Chinese names by pinyin with mixed, initials-only and full-syllable modifiers, including polyphonic characters.
 - Linux folder integration adds Search with findex to Nautilus scripts and Dolphin service menus.
 - HTTP server options support bounded request logging and custom static pages with a default page.
