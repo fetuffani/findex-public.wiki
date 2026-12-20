@@ -30,6 +30,29 @@ Options → Home startup overrides apply to the active search tab.
 Enable **View → Sidebar** (Alt+S) to see your Filters and Bookmarks in a left pane.
 Click a filter or bookmark to apply it to the active search tab. The sidebar visibility is remembered.
 
+## Menu availability
+
+Menu commands show a short description in the status bar when activated. Slint's menu bar
+currently provides activation events only.
+
+| Commands | Available when |
+| --- | --- |
+| Open, Open Path, Cut, Copy, Rename, Delete, Copy Paths, Advanced | Search has at least one selected result |
+| Copy to Folder, Move to Folder | Search has a selection and no transfer is running |
+| Paste | Search has a selection, file clipboard contents are available, and no transfer or clipboard copy is pending |
+| Undo Rename | A completed rename is available to undo |
+| Undo Copy or Move | A completed transfer is available to undo and no transfer is running |
+| Select All, Invert Selection, Save List | Search has results |
+| Close Tab | Search is active (closing the last tab closes the window) |
+| Next/Previous Tab | Multiple search tabs exist, or Disk usage is active |
+| Sidebar, Filters Bar, Columns, Layout, Preview, Zoom, Sort, Auto-fit, search options, Add Filter/Bookmark | Search is active |
+| File List Editor | The editor is closed |
+| Run as Administrator (Windows) | The app is not elevated |
+| Disconnect from Server | Connected to a remote server |
+
+Clipboard availability is sampled in the background and checked again when pasting.
+Bookmark recall can switch from Disk usage to Search. Refresh works in both views.
+
 ## Columns
 
 Choose the fields to display under **View → Columns**. Click a sortable header to order results.
