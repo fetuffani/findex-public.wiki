@@ -1,0 +1,170 @@
+# Changelog
+
+Changes since the last public build. *Unreleased* is on the main development branch and will ship in the next build.
+
+## Unreleased
+
+### Added
+- Options → Colors edits Highlighted, Current sort (and highlighted), Selected (highlighted) and Inactive selected
+  colours with a palette picker, live samples and validation of hex input.
+- Options → Apply is enabled only while a setting differs from the saved state.
+- Search Chinese names by pinyin with mixed, initials-only and full-syllable modifiers, including polyphonic characters.
+- Linux folder integration adds Search with findex to Nautilus scripts and Dolphin service menus.
+- HTTP server options support bounded request logging and custom static pages with a default page.
+- `findex du -snapshot` exports file sizes to CSV, and `findex du -compare FILE` reports path and size changes.
+- Local indexers record large-directory sizes daily. `findex du -growth 1|7|30` reports directory growth.
+- `findex du -packages` reports Linux package ownership and files without an owner in system folders.
+- The desktop Disk usage tab includes scan comparison, snapshot export, growth and Linux package reports.
+- Options → Context menu supports Shift-only entries and replacement commands for built-in actions,
+  including separate file and folder Open settings and Explore actions. Right-click selects the target result.
+- **Copy to Folder…** and **Move to Folder…** can browse for a destination.
+- File transfers show progress and can be stopped. Destination conflicts offer Keep Both or Skip,
+  and Edit → Undo Copy or Move reverses completed transfers.
+- View → Window Size → Auto-fit resizes for the current results. Hold Ctrl while scrolling over results to zoom the list.
+- View → On Top keeps the window above others always or during searches you submit.
+- Options → View controls alternate row colours, hover highlighting, and underlined search terms in results.
+- Options → Results adds quoted paths, filename-only rename selection, Path-column double-click, close after open,
+  and controls for the initial sort direction and keyboard focus.
+- Options → Exclude edits excluded folders, file patterns, and hidden and system attribute filters.
+- Options → Results can scroll the list while you drag past an edge.
+- Options → Indexes can browse for the database folder and keep the current filename.
+- **Options → Folders** edits indexed folders and starts a rescan of a selected folder or the whole index.
+- Desktop searches over HTTP show server-side file properties in the visible result columns.
+- Open EFU lists from the desktop with the findex file handler or run `findex-gui --file-list PATH`.
+  The handler appears under Open With. Use Options → General to turn it off.
+- Choose File list as the startup index to open an EFU or CSV list without scanning local drives.
+  The desktop app follows changes to the selected list.
+- Open or create EFU and CSV lists with Tools → File List Editor. Add, rename or remove listed paths while
+  preserving the other CSV columns. The editor warns before discarding changes and detects edits on disk.
+- Add the File Properties submenu with Kind, Perceived Type, Content Type, Rating, Category and Last Author.
+  Choose other Windows properties by canonical name. The same fields work in searches and sort orders.
+- Add a Full Path column and a distinct Type order based on Windows file associations or localized
+  extension labels. Use `type-name:` to search those labels.
+- Show and sort Width, Height, Date Taken, Camera Maker, Camera Model, Album Artist, MD5 and SHA-1.
+  CRC-32 and SHA-256 also support sorting. Automatic hashing skips files larger than 1 GiB.
+- View, filter and sort Windows version information on both platforms. File Version and Product Version
+  sort numeric components in order. The new columns also include Product Name, Original Filename and
+  Internal Name. Company, Copyright, Description and Comment now include version resources.
+- Search and sort by document title, authors, company, copyright, description, page count, word count,
+  subject and keywords. Embedded metadata is available even with background content indexing turned off.
+- A Documents submenu under View → Columns, horizontal scrolling for wide result tables, and asynchronous
+  reads of visible property cells. Changing columns preserves the search and selection.
+- Show, filter and sort Windows and EFU attributes including archive, temporary, sparse, compressed, offline,
+  not content indexed and encrypted. Exclude a flag with `attrib:-h`. Background content indexing skips
+  offline files, file list entries and items marked as not content indexed.
+- Date Recently Changed tracks when findex observed changes. Search with `rc:today` or `date-recently-changed:lastweek`.
+- File List Filename and File List Full Path identify the source EFU even when several lists contain the same path.
+  All three columns support sorting, CLI output, and HTTP searches.
+- Sortable audio columns for bitrate, sample rate, channels, year, genre, track and comment. Search audio comments with `comment:`.
+- Options → Context menu: hide right-click entries and add your own commands.
+- Options → Colors: custom colours for the result list, per theme.
+- Options → HTTP server: the desktop app runs the web server itself; Apply starts or stops it and shows its address.
+- View → Columns: Extension, Type, Attributes, Date created, Date accessed, Files, Folders, Run Count, Date Run, Size on Disk, Dimensions, Length, Title, Artist, Album, CRC-32, SHA-256 and Owner columns.
+- Search allocated file size with `size-on-disk:` and owner names with `owner:`.
+- Sort by Size on Disk and Owner (click the column header; `sort=sizeondisk|owner` over HTTP).
+- Thumbnail layouts: View → Layout → Extra Large / Large / Medium Thumbnails or Details (Ctrl+Shift+1/2/3/6).
+- Search a findex server from the desktop app: Tools → Connect to Server…, or start connected (Options → General → Startup index, `--server`).
+- Drives that are plugged in are indexed automatically and unplugged ones leave the index (Options → Indexes → Drives).
+- Bulk rename: F2 on several results renames them with a pattern (`*` old name, `#` counter); Edit → Undo Rename.
+- Scheduled full rescans: every day at a set time or every N hours (Options → Indexes).
+- `soundex:` search modifier: find names with words that sound like the term.
+- Windows: Tools → Run as Administrator restarts findex elevated (enables the fast NTFS index).
+- Tools → Save Results as File List… writes the current results as an EFU file list.
+- Windows: NTFS drives are indexed straight from the Master File Table when findex runs as administrator (much faster first index); otherwise folders are walked as before.
+- File lists: index Everything-format `.efu` lists (e.g. offline backup disks) alongside your drives (Options → File lists).
+- If the indexer service stops, the app reconnects or takes over indexing itself instead of failing with
+  "the pipe is being closed (os error 232)". Unexpected errors are written to `crash.log` in the data folder.
+- Search works during the first scan: partial results appear every few seconds.
+- Closing the app during a scan is immediate and keeps what was scanned; the next start reloads it.
+- Live indexing progress in the status bar: files and data indexed so far, refreshed twice a second.
+- Optional creation and access dates in the index (`index_created`, `index_accessed`): `dc:`, `da:`
+  and sorting by date created or accessed.
+- Options → Indexes: index date created/accessed, database location (`index_file`), Force rebuild.
+- Fast sort switches for size and date modified (Options → Indexes) to save memory on very large drives.
+- Rename (F2) and permanent delete (Shift+Delete, with confirmation).
+- Multi-selection: Ctrl/Shift+click, Shift+arrows, Select All (Ctrl+A), Invert Selection; open, copy,
+  trash and delete act on every selected row.
+- Preview pane (View → Preview, Alt+P): pictures, text, document text and folder contents.
+- Advanced Search dialog that writes the equivalent query into the search box.
+- Bookmarks (Ctrl+D, Organize with Ctrl+Shift+B) and custom filters (Search → Add to Filters,
+  Organize with Ctrl+Shift+F).
+- Search history with suggestions (off by default; Options → History).
+- Edit → Advanced: copy results as CSV or as an EFU file list, open a terminal, Properties (Alt+Enter).
+- PDF text in content search.
+- Run history: files opened from findex are counted; search them with `runcount:` and `daterun:`.
+- Cut, Copy and Paste of files (Ctrl+X/C/V) through the system clipboard; sort by extension and attributes.
+- Copy to Folder / Move to Folder, tooltips, and portable mode (`findex.portable` next to the program).
+- `findex://search?q=...` links, and a second launch reuses the running window (`--toggle` shows/hides it).
+- Global hotkeys to show or toggle the window (Options → Keyboard).
+- Start menu / desktop shortcuts and "Search with findex" on folders (Options → General); `-path FOLDER`.
+- Options → Keyboard: change any menu shortcut.
+- View → Zoom (Ctrl++, Ctrl+-, Ctrl+0), View → Window Size, and a result list font setting.
+- Property search: image width/height/dimensions, EXIF date taken and camera, audio title/artist/album/
+  genre/track/year/length/bitrate/sample rate/channels, file hashes (md5, sha1, sha256, crc32).
+- Options: Home page (startup search, filter, sort and match toggles), size format, status bar contents,
+  single-click open, search box behaviour, and Everything's syntax switches (literal AND/OR/NOT, round
+  bracket grouping, environment variables, slash replacement).
+
+### Changed
+- Fetch large selections in the background for file actions and selection size totals.
+- IPC protocol 3: the app, CLI and server must match the running findex service version; a mismatch says to restart or update it.
+- Memory use cut by about a third (≈190 instead of ≈300 bytes per file) and the index file by about 40% on Windows.
+- Disk usage is computed in the background: the window no longer freezes while a whole drive loads.
+- Indexing runs at background CPU and disk priority on half the cores, so the system stays responsive.
+- As in Everything, `( )` and the words AND/OR/NOT are ordinary text unless enabled in Options → Search,
+  so `Copy (2)` finds "Copy (2).txt".
+- Ctrl+C in the results now copies the files, as in Everything; Ctrl+Shift+C copies the full path.
+- Reduced snapshot memory by sharing change times and storing depth and folded paths per folder. A four-million-entry
+  synthetic index used 152.6 bytes per entry in RAM, down from 162.4, with the content-key table loaded.
+- Release the previous search when its row readers have finished. Frequent index changes no longer
+  leave obsolete snapshots cached after the desktop has replaced their results.
+
+### Fixed
+- Keep the visible result rows on screen while the index refreshes. If the results stay the same,
+  the desktop keeps the selection and displayed search time. Automatic refresh reuses the submitted query.
+- Disk usage: the analyzed folder can be changed (drop-down of indexed roots, editable path box); previously it always started at the first root.
+- Content indexing under constant system load now still makes progress (at least one document every
+  30 seconds) instead of waiting indefinitely.
+- Status bar messages no longer leave the status bar stale after they expire.
+
+## 0.2.1
+
+### Fixed
+- Linux: content indexing could stay paused forever. Everyday CPU pressure (5–15% on small machines)
+  tripped the 5% auto-throttle; CPU pressure now pauses only above 50% (I/O keeps 5%).
+- An end-to-end test now runs the shipped daemon with its built-in extractor and default throttle.
+
+### Added
+- View → Filters shows or hides the quick filter bar.
+
+## 0.2.0
+
+### Added
+- **Single app**: `findex-gui` no longer needs `findexd`. Without a running daemon it indexes in-process,
+  keeps the index on disk, and serves the CLI and HTTP server over the usual socket. `findexd` stays
+  available for always-on/headless use.
+- **System tray**: closing the window keeps findex running in the tray (Windows notification area, Linux
+  StatusNotifierItem). `findex-gui -startup` starts hidden.
+- **Menu bar** in the style of Everything: File, Edit, View, Search, Tools, Help, with shortcuts
+  (Ctrl+I/B/U/M/R search toggles, F5, F1, Ctrl+P, Ctrl+W, Ctrl+Q) and a right-click menu on results.
+- **Options dialog** (Ctrl+P): language (applies live), start at login, check for updates on startup,
+  run in background, tray icon, search as you type, operator precedence, junk filter, size units,
+  folders first, hide results for an empty search, alternate row colours.
+- **Updates**: `findex update [-check] [-prerelease]` and Help → Check for Updates. Archives are verified
+  against `SHA256SUMS`; replaced programs are kept as `*.old` and restored if anything fails.
+- ARM64 builds for Linux and Windows.
+
+### Changed
+- Release archives no longer include `findex-extract`: every findex program can act as its own
+  sandboxed extractor worker.
+- The terminal disk-usage view is fully translated.
+- Dependencies upgraded to their current major versions (SQLite bindings, file watcher, XML parser,
+  encoding detection, Windows API bindings, …).
+
+### Security
+- `zip` 2.6 → 9.7 (Dependabot alerts: path cloaking, symlink DoS, AES HMAC bypass).
+
+## 0.1.0
+
+First test build: instant name search with the Everything query language, content search, disk usage
+(GUI and terminal), CLI, HTTP server, English and Brazilian Portuguese.

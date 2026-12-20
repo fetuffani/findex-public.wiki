@@ -14,6 +14,7 @@
 - [Configuration](Configuration)
 - [Daemon](Daemon)
 - [FAQ](FAQ)
+- [Changelog](Changelog)
 
 **Development**
 - [Building from source](Building-from-Source)
