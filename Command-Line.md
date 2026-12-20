@@ -2,7 +2,7 @@
 
 ```
 findex [options] <search>
-findex status | reindex | content-status
+findex status | reindex | content-status | daemon-stop
 findex du [path] [-junk] [-list]
 findex update [-check] [-prerelease]
 ```
@@ -99,6 +99,7 @@ printed to stderr as JSON too.
 | `findex status` | index size, entries, indexing state, memory |
 | `findex reindex` | rescan everything |
 | `findex content-status` | content indexing progress |
+| `findex daemon-stop [-instance NAME]` | request a graceful daemon shutdown |
 | `findex du [path]` | interactive disk usage ([Disk usage](Disk-Usage)) |
 | `findex du [path] -snapshot` | CSV of file paths and sizes |
 | `findex du [path] -compare FILE` | CSV of added, removed and resized files |

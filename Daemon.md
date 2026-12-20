@@ -27,7 +27,9 @@ findexd [--root DIR]... [--no-watch] [--no-content] [--instance NAME]
    broken index. A corrupt or incompatible index file is simply rebuilt.
 4. **Content**: documents are queued and extracted at idle priority.
 
-Stop it with Ctrl+C or `SIGTERM`; it saves before exiting.
+Stop it with `findex daemon-stop` (Linux or Windows), Ctrl+C or `SIGTERM` on Linux. The daemon saves before exiting.
+The CLI acknowledges the shutdown request immediately. The updater waits for the daemon to exit before swapping
+binaries and falls back to platform process control if the IPC shutdown fails.
 
 ## Instances
 

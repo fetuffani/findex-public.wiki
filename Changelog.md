@@ -5,6 +5,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ## Unreleased
 
 ### Added
+- Graceful daemon shutdown via IPC and `findex daemon-stop`; the updater saves the index before replacing binaries on Windows and Linux, with signal fallback for older daemons.
 - HTTPS for the HTTP server (rustls): `tls_cert`/`tls_key` or `tls_self_signed`, `--tls-*` flags, Options → HTTP
   server fields; the desktop client connects to `https://` servers (`FINDEX_SERVER_CA` trusts a self-signed one).
 - Updates verify a minisign signature of `SHA256SUMS` (key embedded in the build, set up by the maintainer) and restart a running `findexd` safely, rolling back if the new daemon does not start.
