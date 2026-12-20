@@ -1,6 +1,6 @@
 # Changelog
 
-Changes since the last public build. *Unreleased* is on the main development branch and will ship in the next build.
+All notable changes to findex. *Unreleased* is on the main development branch and ships in the next build.
 
 ## Unreleased
 
