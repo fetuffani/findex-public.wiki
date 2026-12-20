@@ -42,3 +42,44 @@ findex du -list /srv # plain listing for scripts
 Junk is grouped into caches, temp files, thumbnails, logs, package caches, trash, development artifacts
 (`target/`, `node_modules/`, …) and OS metadata. Each category shows its total size and number of files.
 Search any category with `junk:<category>` to review it before deleting.
+
+
+## Compare scans
+
+Save a file-size snapshot and compare it with a later index:
+
+```sh
+findex du /srv -snapshot > before.csv
+findex du /srv -compare before.csv > changes.csv
+```
+
+The comparison CSV includes each added, removed or resized file, its previous and current logical bytes, and the signed change. Blank sizes indicate an absent file. Rows are ordered by absolute change, largest first. Use the same indexed folder for both commands. The comparison also accepts a files-only CSV with Filename and Size columns, or an EFU export with directory attributes.
+
+
+## Directory growth
+
+The local indexer saves one daily directory-size record after a complete scan. Directories larger than
+100 MiB are included in the history next to the database (`index.fdx.growth`, or the configured database name).
+Run one of these reports:
+
+```sh
+findex du /srv -growth 1
+findex du /srv -growth 7
+findex du /srv -growth 30
+```
+
+The report uses the newest record at or before the requested date. The CSV lists changed directories and
+the signed logical-byte change, largest increases first. Newly tracked directories have an unknown earlier
+size and a blank change. Previously tracked directories that shrank below the threshold still appear.
+
+
+## Linux packages
+
+```sh
+findex du /usr -packages > packages.csv
+```
+
+The report reads local dpkg, RPM or pacman ownership data and uses the current index's file sizes.
+Package rows list the logical bytes and number of indexed files owned by each package within the
+selected folder. Files in /usr, /opt or /etc with no recorded owner have separate Unowned rows.
+A file shared between packages contributes to each owner's total.

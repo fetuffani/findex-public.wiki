@@ -100,6 +100,10 @@ printed to stderr as JSON too.
 | `findex reindex` | rescan everything |
 | `findex content-status` | content indexing progress |
 | `findex du [path]` | interactive disk usage ([Disk usage](Disk-Usage)) |
+| `findex du [path] -snapshot` | CSV of file paths and sizes |
+| `findex du [path] -compare FILE` | CSV of added, removed and resized files |
+| `findex du [path] -growth 1\|7\|30` | daily directory size growth report |
+| `findex du [path] -packages` | Linux package ownership and unowned system files |
 | `findex du -junk` | junk report by category |
 | `findex du -list` | non-interactive listing |
 | `findex update` | download and install the newest release ([details](#updating)) |
