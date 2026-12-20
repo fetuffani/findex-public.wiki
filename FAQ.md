@@ -48,6 +48,22 @@ Test builds are not code-signed yet. Choose *More info → Run anyway*.
 Stop `findexd`, delete the data folder ([Daemon → Files on disk](Daemon#files-on-disk)) and start
 again.
 
+### How updates are verified
+
+`findex update` (and Help → Check for Updates) downloads the release archive and checks it before
+installing anything:
+
+1. `SHA256SUMS` must carry a valid detached minisign (Ed25519) signature, `SHA256SUMS.minisig`, made with
+   the release key that is built into the program. A missing or invalid signature aborts the update.
+   Builds that do not embed a key yet skip this step and log a warning.
+2. The archive's SHA-256 must match its line in `SHA256SUMS`.
+
+If `findexd` is running (as a user process or a systemd user service) the updater stops it, swaps the
+binaries, starts it again with the same arguments and waits for it to answer. If the new daemon does not
+come up, the previous binaries are restored and the old daemon is started again. On Windows the old
+programs are renamed to `*.old` (a running `.exe` cannot be overwritten) and deleted the next time findex
+starts.
+
 ### Is my data sent anywhere?
 
 No. findex works entirely locally. The HTTP server only listens on localhost unless you configure it

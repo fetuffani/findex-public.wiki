@@ -7,6 +7,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ### Added
 - HTTPS for the HTTP server (rustls): `tls_cert`/`tls_key` or `tls_self_signed`, `--tls-*` flags, Options → HTTP
   server fields; the desktop client connects to `https://` servers (`FINDEX_SERVER_CA` trusts a self-signed one).
+- Updates verify a minisign signature of `SHA256SUMS` (key embedded in the build, set up by the maintainer) and restart a running `findexd` safely, rolling back if the new daemon does not start.
 - Options → Colors edits Highlighted, Current sort (and highlighted), Selected (highlighted) and Inactive selected
   colours with a palette picker, live samples and validation of hex input.
 - Options → Apply is enabled only while a setting differs from the saved state.
