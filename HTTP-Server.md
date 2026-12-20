@@ -107,3 +107,16 @@ While connected, the Disk usage tab is not available, and opening a result only 
 exists on your computer (a shared drive mounted at the same path, for example).
 
 ![Searching a findex server](images/remote-server.png)
+
+
+## Custom pages and request log
+
+In Tools → Options → HTTP server, enable request logging, pick a log filename, and set the maximum
+size in KB (default 4096). An empty filename uses `http.log` in the data directory. The log records
+the time, client address, method, URL path and response status. Query parameters and credentials are
+excluded. The file starts fresh when the size limit is reached.
+
+Set **Serve pages from** to a folder containing custom static HTML and assets, and **Default page**
+to the relative filename served at the root URL (default `index.html`). Leaving the folder empty
+keeps the built-in search page. Static pages share the existing HTTP authentication and security
+headers; API and indexed download routes still work with their configured permissions.
