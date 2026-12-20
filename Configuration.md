@@ -80,6 +80,9 @@ See [HTTP server](HTTP-Server).
 | `username` | none | Basic-auth user |
 | `password_hash` | none | argon2id hash (`findex-server --hash-password`) |
 | `allow_download` | `false` | allow `/download` |
+| `tls_cert` | none | PEM certificate chain; with `tls_key` the server serves HTTPS only |
+| `tls_key` | none | PEM private key for `tls_cert` |
+| `tls_self_signed` | `false` | generate a self-signed certificate (kept in the data folder) when no cert/key is set |
 
 ## Junk rules
 

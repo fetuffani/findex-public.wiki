@@ -31,8 +31,40 @@ allow_download = false
 ```
 
 Clients use HTTP Basic authentication. After repeated failed logins, the client's IP is temporarily
-blocked (HTTP 429). Basic auth sends the password in every request, so use it behind HTTPS (a reverse
-proxy such as Caddy or nginx) on untrusted networks.
+blocked (HTTP 429). Basic auth sends the password in every request, so use it with HTTPS (see below, or a
+reverse proxy such as Caddy or nginx) on untrusted networks.
+
+## HTTPS
+
+With a certificate and key (PEM files) the server speaks **HTTPS only**; plain HTTP is not served on that port:
+
+```toml
+[http]
+tls_cert = "/etc/ssl/findex/fullchain.pem"
+tls_key  = "/etc/ssl/findex/privkey.pem"
+```
+
+```sh
+findex-server --tls-cert fullchain.pem --tls-key privkey.pem
+findex-server --tls-self-signed                 # quick start, see below
+```
+
+Unreadable or invalid files stop the server with an error naming the file. Setting only one of the two is an
+error. Listening on a non-loopback address still requires a user name and password.
+
+**Self-signed certificate.** `tls_self_signed = true` (or `--tls-self-signed`) generates a certificate valid for
+`localhost`, `127.0.0.1`, `::1` and the bind host, stores it in the data folder (`http-self-signed-*.pem`) and
+reuses it while the bind host is unchanged. Its SHA-256 fingerprint is logged at start. Browsers warn about it
+until you accept it.
+
+The desktop app has the same settings in **Options → HTTP server** (Certificate file, Key file, Use a
+self-signed certificate); the status line then shows an `https://` address.
+
+**Clients.** The desktop app (**Tools → Connect to Server…**) accepts `https://` addresses and verifies the
+certificate against the built-in web roots. For a self-signed server, set the environment variable
+`FINDEX_SERVER_CA` to the server's PEM certificate before starting the app; otherwise the connection is
+refused. Certificate-fingerprint pinning is not supported. Automatic certificates (ACME / Let's Encrypt) are
+not built in: use a reverse proxy or certbot and point `tls_cert`/`tls_key` at its files.
 
 ## Options
 
@@ -40,6 +72,8 @@ proxy such as Caddy or nginx) on untrusted networks.
 |---|---|
 | `--bind <addr:port>` | listen address (default `127.0.0.1:8088`) |
 | `--user <name>`, `--password-hash <PHC>` | enable authentication |
+| `--tls-cert <file>`, `--tls-key <file>` | serve HTTPS with this PEM certificate and key |
+| `--tls-self-signed` | serve HTTPS with a generated self-signed certificate |
 | `--allow-download` | allow downloading files through `/download` |
 | `--root <dir>` | index this folder in-process instead of using the daemon |
 | `--instance <name>` | daemon instance |
