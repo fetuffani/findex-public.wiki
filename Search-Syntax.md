@@ -49,6 +49,7 @@ Put before a term, e.g. `case:Readme`, or group them: `case:ww:Main`.
 | `suffix:` (`endwith:`) | name ends with |
 | `whole:` | entire name equals |
 | `wildcards:` / `nowildcards:` | force wildcard interpretation on/off |
+| `pinyin:`, `pinyin-jian:`, `pinyin-quan:` | find Chinese names using mixed pinyin, initials, or full syllables (e.g. `pinyin:chongqing`; `pinyin-jian:zg` finds 中国); leading/trailing `*` supported |
 | `soundex:` | a word of the name sounds like the term (English Soundex): `soundex:smith` finds Smyth and Schmidt |
 
 A term containing `/` or `\` automatically matches the path (`src/main`).
