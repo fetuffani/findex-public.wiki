@@ -18,6 +18,7 @@ Open the **Disk usage** tab, or start with `findex-gui --du ~/`.
 - **Choose what to analyze**: the drop-down next to Refresh lists every indexed root (each drive, each
   indexed folder); the path box takes any folder inside them: type or paste it and press Enter.
 - **Refresh** reloads from the current index.
+- The report selector switches between Overview, Compare scans, Growth, and Packages. For comparisons, enter a CSV path and run the report, or save the current snapshot to a new CSV file. Growth offers 1, 7, or 30 days. Packages reports local Linux ownership. Reports run on background workers.
 
 ## In the terminal
 
