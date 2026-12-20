@@ -46,4 +46,5 @@ copy the `en-US` folder, translate it, and register the locale in `findex-i18n`.
 
 ## Releases
 
-Pushing a tag `vX.Y.Z` builds release archives for Linux and Windows with SHA-256 checksums.
+Pushing a tag `vX.Y.Z` builds release archives for Linux and Windows (x64 and ARM64) with SHA-256 checksums
+and publishes them on the Releases page, where the auto-updater finds them.
