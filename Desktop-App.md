@@ -98,9 +98,15 @@ underline literal matches in filenames and paths. Slint handles display bufferin
 
 ## Colors
 
-**Tools → Options → Colors** changes the result list colours of the current theme: text, background,
-alternate rows, and selected rows (with an option to make them bold). Type colours as `#rrggbb`; an empty box
-keeps the theme colour. Dark and light themes keep their own colours.
+**Tools → Options → Colors** changes the result list colours of the current theme. Each item state has a
+text and a background colour: Normal, Alternate row (background only), Highlighted (row under the pointer),
+Current sort (cells of the sorted column), Current sort (highlighted), Selected, Selected (highlighted) and
+Inactive selected (the list has no keyboard focus). Selected rows can also be shown in bold. Click the swatch next
+to a box to pick from a palette (Space or Enter opens it from the keyboard), or type `#rrggbb` / `#rgb`. A box
+with an invalid colour gets a red border and is dropped on Apply; an empty box keeps the theme colour. The
+samples update as you type. Dark and light themes keep their own colours, saved in `gui.toml`
+(`colors_dark` / `colors_light`). Without customisation nothing changes: the sorted-column tint and the
+inactive/highlighted selection colours only apply once set.
 
 ![Custom colours](images/colors.png)
 
@@ -229,6 +235,8 @@ Right-clicking a result opens the same file actions. The Search toggles and View
 ## Options
 
 **Tools → Options… (Ctrl+P)**:
+
+**Apply** is greyed out until a setting differs from the saved state, and greys out again after Apply.
 
 - **General**: language (or *System default*), start findex at login, check for updates on startup, run in
   background, show tray icon.
