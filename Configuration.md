@@ -140,6 +140,14 @@ each open search tab. `active_search_tab` is the zero-based selected tab index. 
 boolean controls visibility of the Filters and Bookmarks pane (default false).
 Older files without a search session open one tab using the existing Options → Home settings.
 
+
+The desktop shortcut overrides in `shortcuts.toml` accept arrays of key combinations under
+`[shortcut]`, for example `new-window = ["Control n", "Control Alt n"]`. Legacy single-string
+values still load, and an empty array removes the command’s shortcuts. The `global-new`,
+`global-show` and `global-toggle` entries register system-wide hotkeys.
+
+In `gui.toml`, `new_window_on_launch` and `new_window_from_tray` default to false.
+
 ## Complete example
 
 ```toml

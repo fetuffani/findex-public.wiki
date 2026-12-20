@@ -221,9 +221,9 @@ content search), or a folder's contents.
 font and size. **View → Window Size** switches between small, medium and large windows.
 
 **Options → Keyboard** changes menu shortcuts: pick a command (type part of its name to filter), click the
-box below the list, press the new keys and choose *Assign*. A combination already used by another command is
-refused and the other command is named. *Restore Defaults* puts every shortcut back. The two **(Global)** entries,
-*Show window* and *Show or hide window*, work from any program, even while findex is hidden in the tray (on
+box below the list, press the new keys and choose *Add*. Each binding has its own row. Select it and choose
+*Remove* to delete it. A combination already used by another command is refused and the other command is named. *Restore Defaults* puts every shortcut back. The three **(Global)** entries,
+*New window*, *Show window* and *Show or hide window*, work from any program, even while findex is hidden in the tray (on
 Wayland desktops, bind `findex-gui --toggle` in the system keyboard settings instead).
 
 ![Keyboard options](images/options-keyboard.png)
@@ -250,7 +250,8 @@ path pauses undo and leaves those items in place.
 
 Starting findex again while it runs brings the existing window forward (with `-s TEXT` or a link, it runs that
 search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyboard shortcut. Tick
-*Options → General → Open a new window each time findex is started* to get separate windows instead.
+*Options → General → Open a new window each time findex is started* to open another window in the same process.
+**File → New Window** (Ctrl+N) opens a window with its own search tabs, sharing the index.
 
 **Options → General** can also add findex to the Start menu / application menu, put a shortcut on the
 desktop, and add **Search with findex** to folders (Windows: right-click a folder; Linux: *Open With*,
@@ -292,10 +293,11 @@ Right-clicking a result opens the same file actions. The Search toggles and View
 
 ## Running in the background (tray)
 
-findex sits in the system tray (notification area). **Closing the window keeps it running** there, so it
+findex sits in the system tray (notification area). **Closing the last window keeps it running** there, so it
 keeps the index current and reopens instantly: click the tray icon, or use its menu (*Show findex*,
 *Search…*, *Quit*). This matches Everything's defaults (*Run in background* and *Show tray icon* on).
 
+- Enable **Create new window from the tray icon** in Options → General to open another search window from the tray.
 - Start minimized to the tray with `findex-gui -startup` (useful for autostart).
 - On Linux the tray needs a StatusNotifierItem host: KDE, XFCE, Cinnamon, … have one; on GNOME install
   the *AppIndicator and KStatusNotifierItem Support* extension. Without a tray, closing the window quits.
