@@ -210,8 +210,8 @@ search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyb
 *Options → General → Open a new window each time findex is started* to get separate windows instead.
 
 **Options → General** can also add findex to the Start menu / application menu, put a shortcut on the
-desktop, and add **Search with findex** to folders (Windows: right-click a folder; Linux: *Open With* on a
-folder). It opens findex searching inside that folder, the same as `findex-gui -path FOLDER`.
+desktop, and add **Search with findex** to folders (Windows: right-click a folder; Linux: *Open With*,
+Nautilus *Scripts*, or the Dolphin folder context menu). It opens findex searching inside that folder, the same as `findex-gui -path FOLDER`.
 
 **Links:** with *Options → General → Open findex:// links* ticked, a link such as
 `findex://search?q=report%20ext:pdf` (in a note, a wiki or a chat) opens findex with that search.
