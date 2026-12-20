@@ -132,6 +132,14 @@ Add its path under **Tools → Options → File lists** (or `file_lists` in `con
 any other file, e.g. the contents of a backup disk that is not connected. Create one from any search with
 **Tools → Save Results as File List…**, or `findex -efu "<query>" > backup.efu` on the command line.
 
+## Desktop search sessions
+
+The desktop app stores its interface preferences in `gui.toml`. The `search_tabs` array contains
+the query, filter index, sort column, optional shell property sort key and ascending flag for
+each open search tab. `active_search_tab` is the zero-based selected tab index. The `sidebar`
+boolean controls visibility of the Filters and Bookmarks pane (default false).
+Older files without a search session open one tab using the existing Options → Home settings.
+
 ## Complete example
 
 ```toml

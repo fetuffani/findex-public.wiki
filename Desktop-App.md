@@ -16,6 +16,20 @@ appear as folders are read. Indexing runs at low priority so the computer stays 
 The **filter bar** under the search box narrows results by type: Everything, Audio, Compressed,
 Documents, Executables, Folders, Pictures, Video. A filter combines with whatever you type.
 
+## Search tabs and sidebar
+
+Open a search tab with **File → New Tab**, Ctrl+T, or the **+** button. Click a tab to switch to it,
+or use Ctrl+Tab and Ctrl+Shift+Tab to cycle through search tabs. The query is the tab title.
+Each tab keeps its own query, filter, sort order, selection and scroll position.
+Close a tab with Ctrl+W, File → Close Tab, or a middle click on its title. Closing the last tab
+closes the window. Disk usage remains a separate view.
+
+The open search tabs and active tab are saved in `gui.toml` and restored at startup.
+Options → Home startup overrides apply to the active search tab.
+
+Enable **View → Sidebar** (Alt+S) to see your Filters and Bookmarks in a left pane.
+Click a filter or bookmark to apply it to the active search tab. The sidebar visibility is remembered.
+
 ## Columns
 
 Choose the fields to display under **View → Columns**. Click a sortable header to order results.
@@ -144,7 +158,7 @@ See [Disk usage](Disk-Usage).
 
 | Menu | Highlights |
 |---|---|
-| File | Open (Enter), Open Path (Ctrl+Enter), Close Window (Ctrl+W), Exit (Ctrl+Q) |
+| File | Open (Enter), Open Path (Ctrl+Enter), New Tab (Ctrl+T), Close Tab (Ctrl+W), Next Tab (Ctrl+Tab), Previous Tab (Ctrl+Shift+Tab), Close Window, Exit (Ctrl+Q) |
 | Edit | Copy Full Path / Name / Path, Move to Trash (Del), Rename (F2) |
 | View | Dark Theme, Status Bar, Sort By, Refresh (F5), Search / Disk usage |
 | Search | Match Case (Ctrl+I), Whole Word (Ctrl+B), Match Path (Ctrl+U), Diacritics (Ctrl+M), Regex (Ctrl+R), filters |
