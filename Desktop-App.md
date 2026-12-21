@@ -172,7 +172,7 @@ instant because the index keeps every order pre-computed. Folders come first.
 **Tools → Options → Results** can wrap copied paths in double quotes, open the containing folder when you
 double-click the Path column, and close the window after you open a result. F2 selects the filename
 before the extension by default. Size and date columns initially sort largest or newest first.
-**Result list focus** controls what arrow keys do at either end of the list.
+**Result list focus** controls what arrow keys do at either end of the list. In every mode, Down in the search box moves to the result list (keeping the focused row); Up moves to the last result only in "Wrap through the search box". In every mode, Down in the search box moves to the result list (keeping the focused row); Up moves to the last result only in "Wrap through the search box".
 Enable **Auto-scroll while dragging** to scroll when you drag past an edge of the results.
 **Clear selection on search** is on by default. Turn it off to keep the selected items that are still in the
 new results after you change the query, the sort order or the filter (up to 500 selected items; each tab and

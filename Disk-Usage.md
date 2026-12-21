@@ -10,7 +10,13 @@ Open the **Disk usage** tab, or start with `findex-gui --du ~/`.
 ![disk usage](images/disk-usage.png)
 
 - **List**: the children of the current folder by size, with a share bar and item counts.
-  Double-click a folder to go into it; **Up** goes back.
+  Double-click a folder to go into it; **Up** goes back. The list works like the search results:
+  double-click or Enter opens a file (a single folder is entered), Ctrl/Shift click and Shift+arrows select
+  several rows, Home/End/PageUp/PageDown move, Ctrl+A selects all, and the right-click menu offers open,
+  show in folder, cut/copy/paste, copy full path / name / parent, delete to the trash, rename, properties and
+  the custom entries from Options → Context menu (Delete, Shift+Delete, F2 and Ctrl+C/X/V work too). After a
+  delete or rename the sizes of the folders above are corrected immediately and the index reloads a moment
+  later. The extension legend and treemap are recomputed on that reload.
 - **By extension**: totals per file type in the current folder. Its colors are the colors in the treemap.
 - **Treemap** (hide or show it with the toolbar button or View → Disk usage treemap; hidden, the list
   takes the whole view and the treemap is not computed; the choice is saved in `gui.toml` as `du_map`): each rectangle is a file, sized by bytes and shaded as a cushion so nested folders are
