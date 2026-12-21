@@ -1,7 +1,7 @@
 # Daemon: `findexd`
 
 `findexd` builds and maintains the index and answers queries from the GUI, the CLI and the HTTP server
-over a local socket (Linux) or named pipe (Windows). Only your user can connect to it.
+over a local socket (Linux) or named pipe (Windows). The default per-user endpoint is separate from the machine-wide service endpoint.
 
 ```
 findexd [--root DIR]... [--no-watch] [--no-content] [--instance NAME]
@@ -56,3 +56,29 @@ FINDEX_LOG=findexd=debug,findex_service=debug findexd
 ## Memory
 
 `findex status` shows how much memory the index uses.
+
+## Machine-wide service (R166)
+
+Install from **Options → General → findex service** and approve the administrator prompt, or run
+`findexd --install-service` from an administrator shell. The control displays whether the service is
+missing, stopped or running. Clicking a stopped service starts it; clicking a running service stops
+and removes it. `findexd --uninstall-service` removes it, and `findexd --service-status` reports its state.
+
+Linux uses the system `findexd.service` unit, enabled at boot. It indexes `/` by default and uses
+`/etc/findex/config.toml`, `/var/lib/findex` and `/run/findex/findexd.sock`. The socket is accessible
+to local users (mode 0666); the index and configuration directories are administrator-only. The
+existing `systemctl --user` unit remains supported. Windows uses the automatic service `findex`,
+running under LocalSystem, with its own profile configuration and data directories and the pipe
+`\\.\pipe\findex-system.sock`. Authenticated local users have request/response access to
+the pipe, and LocalSystem and administrators control its server instances.
+
+Install the binaries in an administrator-controlled directory before enabling the service. The
+service uses the installed daemon executable. On Linux, installation checks that the executable and
+its parent directories are owned by root and writable only by root. Updates to an administrator-owned
+installation and service restart require administrator permission. Local users can query the shared index, including
+filenames and indexed metadata from locations they normally cannot read. Only enable it on
+machines where this is acceptable. Service shutdown, rescan and forced index saving are restricted
+on its IPC endpoint. Use the service manager for lifecycle operations.
+
+Default clients prefer the running machine service. Explicit instances and `FINDEX_SOCKET` retain
+their separate endpoint. The desktop uses its embedded index when the service is unavailable.

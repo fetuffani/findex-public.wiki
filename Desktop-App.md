@@ -277,7 +277,8 @@ Right-clicking a result opens the same file actions. The Search toggles and View
 **Apply** is greyed out until a setting differs from the saved state, and greys out again after Apply.
 
 - **General**: language (or *System default*), start findex at login, check for updates on startup, run in
-  background, show tray icon.
+  background, show tray icon, and the [machine-wide findex service](Daemon#machine-wide-service-r166)
+  (missing, stopped, or running). Changing the service requires administrator approval.
 - **Search**: search as you type (when off, press Enter), operator precedence (`OR > AND` like Everything, or
   `AND > OR`), hide system junk, size units in powers of 1000.
 - **Results**: folders before files, hide results when the search is empty, and file and keyboard actions.
