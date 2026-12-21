@@ -137,8 +137,12 @@ underline literal matches in filenames and paths. Slint handles display bufferin
 
 **Tools → Options → Colors** changes the result list colours of the current theme. Each item state has a
 text and a background colour: Normal, Alternate row (background only), Highlighted (row under the pointer),
-Current sort (cells of the sorted column), Current sort (highlighted), Selected, Selected (highlighted) and
-Inactive selected (the list has no keyboard focus). Selected rows can also be shown in bold. Click the swatch next
+Current sort (cells of the sorted column), Current sort (highlighted), Selected, Selected (highlighted),
+Inactive selected (the list has no keyboard focus) and Inactive selected (highlighted). Every state also has a
+**Font** style: Default, Normal, Bold, Italic or Bold italic. A state without its own style inherits the one of the
+state it derives from (Selected (highlighted) from Selected, Current sort from Normal, and so on); Default
+everywhere keeps the regular font. Settings files from older versions keep working: the former
+"bold selected rows" switch becomes the Selected state's Bold style. Click the swatch next
 to a box to pick from a palette (Space or Enter opens it from the keyboard), or type `#rrggbb` / `#rgb`. A box
 with an invalid colour gets a red border and is dropped on Apply; an empty box keeps the theme colour. The
 samples update as you type. Dark and light themes keep their own colours, saved in `gui.toml`
@@ -169,6 +173,16 @@ double-click the Path column, and close the window after you open a result. F2 s
 before the extension by default. Size and date columns initially sort largest or newest first.
 **Result list focus** controls what arrow keys do at either end of the list.
 Enable **Auto-scroll while dragging** to scroll when you drag past an edge of the results.
+**Clear selection on search** is on by default. Turn it off to keep the selected items that are still in the
+new results after you change the query, the sort order or the filter (up to 500 selected items; each tab and
+window keeps its own selection): the focused item stays focused and scrolled into view, or the first kept item
+takes its place; when none of the items is in the new results the selection is cleared. Items are matched by
+index entry and verified by path, and only they are looked up, so it stays fast with millions of results.
+Searching a findex-server over HTTP, or a daemon of another version, clears the selection instead.
+**Load priority** (Low, Normal, High) sets how eagerly thumbnails and extended file information (the extra
+columns) are loaded in the background: Low pauses between items to leave the CPU and disk to other programs,
+High never waits. File icons are vector shapes drawn without loading, so their setting only takes effect once
+an icon loader exists.
 Large selections load their rows in the background for file operations and status-bar size totals.
 
 ## Disk usage tab

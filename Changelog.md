@@ -6,6 +6,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ### Added
 - The indexer drops its mutable tree while idle and rebuilds it from the published snapshot when changes arrive, cutting idle memory from about 153 to 102 bytes per entry at 4 million entries (R214).
+- Options → Results: "Clear selection on search" (on by default; off keeps the selected items that are still in the new results and the focused row) and load priority for icons, thumbnails and extended file information; Options → Colors: the Inactive selected (highlighted) state and a font style (default, normal, bold, italic, bold italic) for every item state.
 - Open independent search windows in one process with Ctrl+N, tray activation, second launches or a configurable global hotkey; assign several shortcuts per command in Options → Keyboard.
 - Options → ETP/FTP server runs a read-only passive FTP listener with indexed QUERY searches, authenticated downloads and bounded command logging.
 - Drives settings list local volumes, with separate NTFS and ReFS pages on Windows, individual inclusion, directory prefixes, monitoring and NTFS journal configuration.
