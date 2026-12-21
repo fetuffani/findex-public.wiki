@@ -5,6 +5,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ## Unreleased
 
 ### Added
+- Search tabs have a × close button (active tab and on hover; hidden when only one tab is open) and a right-click Close Tab / Close Other Tabs menu. Disk usage can hide its treemap (toolbar button, View menu; saved as `du_map`), so only the list is computed and shown.
 - ETP client: Connect to Server and the Remote server startup index accept `etp://host:port` (findex's ETP/FTP server), and a Link type (`\\\\server\\C`, `ftp://host`, `/mnt/server`) turns remote result paths into openable and copyable ones.
 - Size, folder size and attributes are optional index columns (`index_size`, `index_folder_size`, `index_attributes`, on by default, Options → Indexes): a column that is off uses no memory, no index-file bytes and no delta space, and `size:` / `attrib:` report "not indexed". Older index files still load (R197).
 - Linux: when findex runs as root (the machine service), changes are watched with fanotify filesystem marks instead of one inotify watch per folder (no watch limit, far less memory on huge trees); it falls back to inotify when not permitted.
@@ -140,6 +141,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ### Fixed
 - With `index_size = false` the Size column is blank for files (was "0 B"); CLI/CSV/EFU print an empty size and JSON `null`, status totals ignore unknown sizes.
+- Every Options page scrolls vertically when taller than the dialog, so General and the others are no longer clipped at the default size or in small windows.
 - Keep the visible result rows on screen while the index refreshes. If the results stay the same,
   the desktop keeps the selection and displayed search time. Automatic refresh reuses the submitted query.
 - Disk usage: the analyzed folder can be changed (drop-down of indexed roots, editable path box); previously it always started at the first root.

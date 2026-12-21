@@ -12,7 +12,8 @@ Open the **Disk usage** tab, or start with `findex-gui --du ~/`.
 - **List**: the children of the current folder by size, with a share bar and item counts.
   Double-click a folder to go into it; **Up** goes back.
 - **By extension**: totals per file type in the current folder. Its colors are the colors in the treemap.
-- **Treemap**: each rectangle is a file, sized by bytes and shaded as a cushion so nested folders are
+- **Treemap** (hide or show it with the toolbar button or View → Disk usage treemap; hidden, the list
+  takes the whole view and the treemap is not computed; the choice is saved in `gui.toml` as `du_map`): each rectangle is a file, sized by bytes and shaded as a cushion so nested folders are
   visible. Hover to see the path and size, click to select the corresponding row, and double-click to zoom
   into that folder.
 - **Choose what to analyze**: the drop-down next to Refresh lists every indexed root (each drive, each

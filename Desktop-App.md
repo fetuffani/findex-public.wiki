@@ -21,8 +21,9 @@ Documents, Executables, Folders, Pictures, Video. A filter combines with whateve
 Open a search tab with **File → New Tab**, Ctrl+T, or the **+** button. Click a tab to switch to it,
 or use Ctrl+Tab and Ctrl+Shift+Tab to cycle through search tabs. The query is the tab title.
 Each tab keeps its own query, filter, sort order, selection and scroll position.
-Close a tab with Ctrl+W, File → Close Tab, or a middle click on its title. Closing the last tab
-closes the window. Disk usage remains a separate view.
+Close a tab with the **×** on its title (shown on the active tab and on hover when more than one tab
+is open), Ctrl+W, File → Close Tab, or a middle click. Right-click a tab for Close Tab / Close Other
+Tabs. Closing the last tab with Ctrl+W closes the window. Disk usage remains a separate view.
 
 The open search tabs and active tab are saved in `gui.toml` and restored at startup.
 Options → Home startup overrides apply to the active search tab.
