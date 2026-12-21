@@ -154,3 +154,5 @@ Set **Serve pages from** to a folder containing custom static HTML and assets, a
 to the relative filename served at the root URL (default `index.html`). Leaving the folder empty
 keeps the built-in search page. Static pages share the existing HTTP authentication and security
 headers; API and indexed download routes still work with their configured permissions.
+
+For passive FTP and indexed QUERY searches, see [ETP/FTP server](ETP-FTP-Server).

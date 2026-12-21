@@ -6,6 +6,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ### Added
 - Open independent search windows in one process with Ctrl+N, tray activation, second launches or a configurable global hotkey; assign several shortcuts per command in Options → Keyboard.
+- Options → ETP/FTP server runs a read-only passive FTP listener with indexed QUERY searches, authenticated downloads and bounded command logging.
 - Graceful daemon shutdown via IPC and `findex daemon-stop`; the updater saves the index before replacing binaries on Windows and Linux, with signal fallback for older daemons.
 - HTTPS for the HTTP server (rustls): `tls_cert`/`tls_key` or `tls_self_signed`, `--tls-*` flags, Options → HTTP
   server fields; the desktop client connects to `https://` servers (`FINDEX_SERVER_CA` trusts a self-signed one).

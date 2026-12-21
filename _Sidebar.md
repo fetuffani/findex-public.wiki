@@ -9,6 +9,7 @@
 - [Disk usage](Disk-Usage)
 - [Content search](Content-Search)
 - [HTTP server](HTTP-Server)
+- [ETP/FTP server](ETP-FTP-Server)
 
 **Setup**
 - [Configuration](Configuration)

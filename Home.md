@@ -27,6 +27,7 @@ voidtools *Everything* and understands most of its search syntax.
 - [Disk usage](Disk-Usage) — treemap and `findex du`
 - [Content search](Content-Search) — searching inside documents
 - [HTTP server](HTTP-Server) — search from a browser or phone
+- [ETP/FTP server](ETP-FTP-Server)
 - [Configuration](Configuration) — `config.toml` reference
 - [Daemon](Daemon) — `findexd`, instances, files on disk
 - [FAQ and troubleshooting](FAQ)
