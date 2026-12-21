@@ -5,6 +5,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ## Unreleased
 
 ### Added
+- Windows: NTFS volumes with "Enable USN journal" are followed through their change journal instead of folder watching, and changes made while findex was closed are replayed at the next start (seconds, no rescan) when the saved journal position is still in range; otherwise that drive is scanned again. The position is saved beside the index (`<index>.usn`). Falls back to the folder watcher without administrator rights. "Include USN journal in recent changes" is honoured (R54).
 - Search tabs have a × close button (active tab and on hover; hidden when only one tab is open) and a right-click Close Tab / Close Other Tabs menu. Disk usage can hide its treemap (toolbar button, View menu; saved as `du_map`), so only the list is computed and shown.
 - ETP client: Connect to Server and the Remote server startup index accept `etp://host:port` (findex's ETP/FTP server), and a Link type (`\\\\server\\C`, `ftp://host`, `/mnt/server`) turns remote result paths into openable and copyable ones.
 - Size, folder size and attributes are optional index columns (`index_size`, `index_folder_size`, `index_attributes`, on by default, Options → Indexes): a column that is off uses no memory, no index-file bytes and no delta space, and `size:` / `attrib:` report "not indexed". Older index files still load (R197).

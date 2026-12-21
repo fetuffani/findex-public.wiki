@@ -241,5 +241,12 @@ watch = false
 On Windows, NTFS entries also support `enable_usn_journal` (default false),
 `usn_maximum_kb` (32768), `usn_allocation_delta_kb` (8192), and
 `usn_recent_changes` (true). Journal creation and resizing require an already
-elevated indexer. Live journal replay and import of prior journal changes are
-pending R209. Settings take effect the next time the indexer starts.
+elevated indexer. With `enable_usn_journal`, findex follows the volume's NTFS
+change journal instead of watching folders: changes arrive from the journal
+(`usn_recent_changes = false` keeps them out of Recently changed), and changes
+made while findex was closed are replayed at the next start in seconds instead of
+rescanning the drive. The journal position is saved beside the index in
+`<index file>.usn`; if the journal was deleted, recreated or wrapped, or the
+index was rewritten, that volume is scanned again (from the MFT when elevated).
+Without administrator rights findex logs the reason and falls back to the
+ordinary folder watcher. Settings take effect the next time the indexer starts.

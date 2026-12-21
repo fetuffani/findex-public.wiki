@@ -85,3 +85,7 @@ Use **Tools → Run as Administrator** (or right-click findex → *Run as admini
 NTFS drives directly from the Master File Table, the way Everything does, instead of opening every folder. Without
 administrator rights it walks folders, which takes much longer on large drives. You can turn this off with
 `ntfs_fast_scan = false`.
+
+With **Options → Drives → NTFS drives → Enable USN journal** (also needs administrator rights), findex follows the
+NTFS change journal, so files created, renamed or deleted while findex was not running show up within seconds of
+starting it, without another scan.
