@@ -57,6 +57,9 @@ Omit both schedule keys to inherit the global schedule, or set `rescan_every_hou
 | `volume_check_secs` | `10` | How often findex checks for drives that appeared or went offline |
 | `watch` | `true` | pick up changes live |
 | `save_interval_secs` | `300` | how often the index is saved to disk |
+| `index_size` | `true` | keep file sizes for `size:` and the Size column/sort; off saves 8 bytes per entry, `size:` then reports "not indexed" and folders show no size |
+| `index_folder_size` | `true` | keep folder sizes (the sum below each folder); needs `index_size` |
+| `index_attributes` | `true` | keep attributes (hidden, system, read-only, archive...) for `attrib:` and the Attributes column; off saves 1 byte per entry. Folder/link/junk kinds are always kept |
 | `index_created` | `false` | keep creation dates for `datecreated:` / `dc:` and sorting by date created (8 bytes per entry); without it `dc:` uses the change time |
 | `index_recent_changes` | `true` | keep the latest change times for up to 65,536 entries. Turning this off discards stored times when the indexer restarts. |
 | `index_accessed` | `false` | keep access dates for `dateaccessed:` / `da:` and sorting by date accessed (8 bytes per entry) |
@@ -146,7 +149,7 @@ the most specific category wins, and everything inside a junk folder inherits it
 | `FINDEX_LANG` | interface language (`en-US`, `pt-BR`) |
 | `FINDEX_LOG` | log filter, e.g. `findexd=debug` |
 
-The desktop app edits `index_recent_changes`, `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime`, `index_file`, `multi_user_database_name` and `compact_database` from **Tools → Options → Indexes**.
+The desktop app edits `index_size`, `index_folder_size`, `index_attributes`, `index_recent_changes`, `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime`, `index_file`, `multi_user_database_name` and `compact_database` from **Tools → Options → Indexes**.
 Saving there rewrites `config.toml` (comments in the file are not kept). Changes apply the next time the
 indexer starts; **Force rebuild** rescans everything now.
 The multi-user switch adds the account name before the extension, including for custom filenames.
