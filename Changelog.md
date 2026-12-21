@@ -8,6 +8,8 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 - The indexer drops its mutable tree while idle and rebuilds it from the published snapshot when changes arrive, cutting idle memory from about 153 to 102 bytes per entry at 4 million entries (R214).
 - Open independent search windows in one process with Ctrl+N, tray activation, second launches or a configurable global hotkey; assign several shortcuts per command in Options → Keyboard.
 - Options → ETP/FTP server runs a read-only passive FTP listener with indexed QUERY searches, authenticated downloads and bounded command logging.
+- Options → Indexes supports per-user database filenames and optional compressed index files, with automatic format detection on load.
+- Options → Folders configures monitoring, daily or hourly rescans, event buffer size and overflow recovery per folder, with global defaults.
 - Machine-wide findex indexing service (systemd or Windows Service Control Manager), managed from Options → General or findexd service commands.
 - Graceful daemon shutdown via IPC and `findex daemon-stop`; the updater saves the index before replacing binaries on Windows and Linux, with signal fallback for older daemons.
 - HTTPS for the HTTP server (rustls): `tls_cert`/`tls_key` or `tls_self_signed`, `--tls-*` flags, Options → HTTP

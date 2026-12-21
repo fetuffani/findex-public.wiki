@@ -284,7 +284,13 @@ Right-clicking a result opens the same file actions. The Search toggles and View
 - **Results**: folders before files, hide results when the search is empty, and file and keyboard actions.
 - **View**: alternate row colours, row hover, and search-term highlighting.
 - **Indexes**: use **Browse** next to **Database location** to choose the folder for the index file.
-  Apply saves the path, and the indexer uses it on the next start.
+  **Multi-user database name** adds the account name to the filename so users can choose a shared
+  folder for their separate indexes. **Compact database** compresses the saved index to save disk
+  space. Both switches default to off. Apply saves these choices for the next indexer start.
+  Switching compression preserves the saved index. **Force rebuild** rescans the active index now.
+- **Folders**: select a configured root to edit its monitoring, rescan schedule, buffer size and overflow
+  recovery. The monitoring and schedule controls can inherit global defaults. Apply saves the settings
+  for the next indexer start. **Update selected folder** rescans that folder in the active index.
 - **Exclude**: add, edit, or remove excluded folders. Enter one wildcard per line in the file pattern fields.
   Include patterns restrict files while findex keeps scanning folders. Disable the exclude list to keep its
   entries for later. Hidden and system attribute filters have separate controls. Restart the indexer to

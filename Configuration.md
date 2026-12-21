@@ -20,6 +20,29 @@ a configured entry and click **Remove**. **Apply** saves the list for the next i
 list uses the automatic roots. **Update selected folder** and **Update all folders** rescan roots
 in the active index. When using a separate daemon, run the matching daemon build for selected-folder updates.
 
+Select a configured folder to override monitoring or the rescan schedule. **Use global setting**
+inherits `watch` or the schedule from Options → Indexes. Select **Never** to disable scheduled rescans
+for that folder. **Buffer size** limits the pending application watcher events in KB (0 uses the
+default queue and native system buffer). **Rescan on full buffer** is enabled by default and rescans
+only the affected folder when either buffer reports lost events.
+
+Existing string roots continue to work. Optional settings are stored by matching the root path:
+
+```toml
+roots = ["/home/me", "/data"]
+watch = true
+rescan_every_hours = 12
+
+[[folder_settings]]
+path = "/data"
+watch = false
+rescan_daily_at = "03:00"
+buffer_kb = 256
+rescan_on_full_buffer = true
+```
+
+Omit both schedule keys to inherit the global schedule, or set `rescan_every_hours = 0` to disable it.
+
 | Key | Default | |
 |---|---|---|
 | `roots` | home folder (Linux), all fixed drives (Windows) | folders to index |
@@ -38,6 +61,8 @@ in the active index. When using a separate daemon, run the matching daemon build
 | `index_recent_changes` | `true` | keep the latest change times for up to 65,536 entries. Turning this off discards stored times when the indexer restarts. |
 | `index_accessed` | `false` | keep access dates for `dateaccessed:` / `da:` and sorting by date accessed (8 bytes per entry) |
 | `index_file` | *(empty)* | where the index database is stored; empty = `index.fdx` in the data folder |
+| `multi_user_database_name` | `false` | append the indexer account name to the database filename (e.g. `index-alice.fdx`) |
+| `compact_database` | `false` | compress the index with gzip when saving; both formats are read automatically |
 | `rescan_daily_at` | none | Full rescan every day at this local time, e.g. `"03:00"` (Options → Indexes → Full rescan). Useful with `watch = false` or for drives that change while findex is closed |
 | `rescan_every_hours` | `0` | Full rescan every N hours (0 = never); `rescan_daily_at` wins if both are set |
 | `file_lists` | `[]` | EFU file lists (Everything format) indexed alongside your drives; edits to a list are picked up within seconds |
@@ -121,9 +146,13 @@ the most specific category wins, and everything inside a junk folder inherits it
 | `FINDEX_LANG` | interface language (`en-US`, `pt-BR`) |
 | `FINDEX_LOG` | log filter, e.g. `findexd=debug` |
 
-The desktop app edits `index_recent_changes`, `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime` and `index_file` from **Tools → Options → Indexes**.
+The desktop app edits `index_recent_changes`, `index_created`, `index_accessed`, `fast_sort_size`, `fast_sort_mtime`, `index_file`, `multi_user_database_name` and `compact_database` from **Tools → Options → Indexes**.
 Saving there rewrites `config.toml` (comments in the file are not kept). Changes apply the next time the
 indexer starts; **Force rebuild** rescans everything now.
+The multi-user switch adds the account name before the extension, including for custom filenames.
+The existing database stays in place and is used again when the switch is off. Each name has its own
+index and a new name is scanned on first use. Compact database reduces disk usage at the cost of
+longer loads and can be switched on or off without discarding the saved snapshot.
 
 ## File lists
 
