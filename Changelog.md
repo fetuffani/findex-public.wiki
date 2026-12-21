@@ -5,6 +5,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ## Unreleased
 
 ### Added
+- The indexer drops its mutable tree while idle and rebuilds it from the published snapshot when changes arrive, cutting idle memory from about 153 to 102 bytes per entry at 4 million entries (R214).
 - Open independent search windows in one process with Ctrl+N, tray activation, second launches or a configurable global hotkey; assign several shortcuts per command in Options → Keyboard.
 - Options → ETP/FTP server runs a read-only passive FTP listener with indexed QUERY searches, authenticated downloads and bounded command logging.
 - Machine-wide findex indexing service (systemd or Windows Service Control Manager), managed from Options → General or findexd service commands.
