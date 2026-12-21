@@ -141,6 +141,10 @@ All notable changes to findex. *Unreleased* is on the main development branch an
   leave obsolete snapshots cached after the desktop has replaced their results.
 
 ### Fixed
+- Folders added after a first run (or after an older or empty saved index) now show their files while the scan is still running, and a restart or Force update no longer leaves 0 results until the whole scan ends; a rescan of folders that are already indexed still keeps the old complete index visible until it finishes.
+- Network and FUSE mounts below an indexed folder (nfs, cifs, 9p, fuse.*, desktop portals, gvfs) are skipped by default and can no longer stall the scan (`exclude_network_mounts`, Options → Exclude); a mount you add as a folder is still indexed. The scanner uses at least four reader threads.
+- A folder written with a trailing slash ("/home/me/") is stored and shown without it, and its folder settings, volume matching and exclusions apply either way.
+- The background scan runs at nice 10 instead of 19, so it no longer crawls on a busy desktop; the scan now logs its roots, skipped mounts and partial publishes.
 - With `index_size = false` the Size column is blank for files (was "0 B"); CLI/CSV/EFU print an empty size and JSON `null`, status totals ignore unknown sizes.
 - Every Options page scrolls vertically when taller than the dialog, so General and the others are no longer clipped at the default size or in small windows.
 - Keep the visible result rows on screen while the index refreshes. If the results stay the same,

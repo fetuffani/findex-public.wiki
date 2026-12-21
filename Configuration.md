@@ -50,6 +50,7 @@ Omit both schedule keys to inherit the global schedule, or set `rescan_every_hou
 | `exclude_globs` | `[]` | glob patterns to skip, e.g. `"**/.git/objects/**"` |
 | `exclude_hidden` | `false` | skip hidden files (dotfiles on Linux, hidden attribute on Windows) |
 | `one_filesystem` | `false` | don't cross into other mounted filesystems |
+| `exclude_network_mounts` | `true` | skip network and FUSE mounts (nfs, cifs, 9p, `fuse.*`, portals, gvfs) found below a root, like Everything's network drives; a mount you list as a root (or include as a volume) is still indexed. Trailing slashes in `roots` are ignored |
 | `ntfs_fast_scan` | `true` | Windows: read NTFS drives straight from the Master File Table, which is much faster than walking folders. Needs findex to run as administrator; otherwise folders are walked |
 | `auto_include_fixed` | `true` | With no `roots` set: index mounted local fixed volumes that appear later |
 | `auto_include_removable` | `false` | With no `roots` set: also index removable drives (USB sticks; mounted media on Linux) |
@@ -192,6 +193,7 @@ exclude_paths = ["/home/me/.local/share/Steam"]
 exclude_globs = ["**/.git/objects/**"]
 exclude_hidden = false
 one_filesystem = false
+exclude_network_mounts = true
 watch = true
 save_interval_secs = 300
 # junk_rules_file = "/home/me/.config/findex/junk-rules.toml"
