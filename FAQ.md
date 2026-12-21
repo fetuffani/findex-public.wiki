@@ -32,6 +32,9 @@ contain images rather than text, and encrypted files are skipped.
 
 ### Inotify watch limit (Linux)
 
+When findex runs as root, for example as the machine-wide service, it watches whole filesystems with fanotify
+(Linux 5.9 or newer) and this limit does not apply. The notes below are for the per-user daemon.
+
 With very large trees, Linux may run out of inotify watches. Raise the limit:
 
 ```sh
