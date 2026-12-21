@@ -381,3 +381,14 @@ file must contain a `Filename` header. A new file starts with the standard EFU h
 
 The editor supports UTF-8 file lists up to 64 MiB and 500,000 entries. It leaves a file alone if it detects that another
 application changed it while the editor was open.
+
+
+### Drives
+
+Options → Drives lists mounted local filesystems on Linux. On Windows, the
+NTFS drives and ReFS drives pages list the corresponding volumes. Select a
+volume to override database inclusion, restrict indexing to a relative
+directory, or change monitoring. Remove excludes the selected volume from
+the database even when automatic inclusion is enabled. The NTFS page also
+sets journal creation, size and allocation delta, and recent-change import
+preferences. The indexer applies the settings on its next start.

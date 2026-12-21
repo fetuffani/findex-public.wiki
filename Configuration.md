@@ -45,13 +45,13 @@ Omit both schedule keys to inherit the global schedule, or set `rescan_every_hou
 
 | Key | Default | |
 |---|---|---|
-| `roots` | home folder (Linux), all fixed drives (Windows) | folders to index |
+| `roots` | local fixed volumes (home folder fallback) | folders to index |
 | `exclude_paths` | `[]` | folders to skip entirely |
 | `exclude_globs` | `[]` | glob patterns to skip, e.g. `"**/.git/objects/**"` |
 | `exclude_hidden` | `false` | skip hidden files (dotfiles on Linux, hidden attribute on Windows) |
 | `one_filesystem` | `false` | don't cross into other mounted filesystems |
 | `ntfs_fast_scan` | `true` | Windows: read NTFS drives straight from the Master File Table, which is much faster than walking folders. Needs findex to run as administrator; otherwise folders are walked |
-| `auto_include_fixed` | `true` | With no `roots` set: index fixed drives that appear later |
+| `auto_include_fixed` | `true` | With no `roots` set: index mounted local fixed volumes that appear later |
 | `auto_include_removable` | `false` | With no `roots` set: also index removable drives (USB sticks; mounted media on Linux) |
 | `auto_remove_offline` | `true` | Drop a drive or root from the index when it is disconnected; it is indexed again when it comes back |
 | `volume_check_secs` | `10` | How often findex checks for drives that appeared or went offline |
@@ -211,3 +211,30 @@ bind = "127.0.0.1:8088"
 # password_hash = "$argon2id$..."   # findex-server --hash-password
 allow_download = false
 ```
+
+
+### Volume settings
+
+Each `[[volume_settings]]` table identifies a volume by its mount path. The
+optional `include` flag overrides automatic inclusion, and `watch` overrides
+the global watch default. The volume setting takes precedence at its root;
+an explicit subfolder can override the inherited volume watch setting.
+An explicitly configured folder can still be indexed when its containing volume
+is excluded as a root.
+An empty `include_only` indexes the whole volume. Otherwise it is a directory
+prefix relative to the volume root.
+
+```toml
+[[volume_settings]]
+path = "/media/backup"
+filesystem = "ext4"
+include = true
+include_only = "photos"
+watch = false
+```
+
+On Windows, NTFS entries also support `enable_usn_journal` (default false),
+`usn_maximum_kb` (32768), `usn_allocation_delta_kb` (8192), and
+`usn_recent_changes` (true). Journal creation and resizing require an already
+elevated indexer. Live journal replay and import of prior journal changes are
+pending R209. Settings take effect the next time the indexer starts.
