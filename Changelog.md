@@ -139,6 +139,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
   leave obsolete snapshots cached after the desktop has replaced their results.
 
 ### Fixed
+- With `index_size = false` the Size column is blank for files (was "0 B"); CLI/CSV/EFU print an empty size and JSON `null`, status totals ignore unknown sizes.
 - Keep the visible result rows on screen while the index refreshes. If the results stay the same,
   the desktop keeps the selection and displayed search time. Automatic refresh reuses the submitted query.
 - Disk usage: the analyzed folder can be changed (drop-down of indexed roots, editable path box); previously it always started at the first root.
