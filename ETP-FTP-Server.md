@@ -59,6 +59,26 @@ prefixed by a space. The command also selects that query for subsequent LIST
 and NLST at the virtual root. A new QUERY replaces the previous one, and an
 empty QUERY selects all entries. The query is evaluated again on listing.
 
-The desktop's Connect to Server function and remote startup index use the
-HTTP API. ETP client support, TLS for FTP, and Everything's other ETP extensions
-are outside this subset.
+## ETP client and link type
+
+Tools → Connect to Server and Options → General → Startup index → Remote server
+accept `etp://[user:password@]host[:port]` (default port 21) next to the
+`http(s)://` address of a findex server. The client logs in (anonymous when no
+user name is given), sends `QUERY`, and reads size, date and file/folder from
+`LIST`. Results are read-only rows. Searches use the server's default matching
+and name order, and at most 1000 results are returned. A failed connection reopens
+the Connect dialog and keeps the local index.
+
+The **Link type** says how a result path of the server opens on this computer;
+it applies to Open, Open path, Show in folder and Copy path while a remote
+server is connected (HTTP or ETP):
+
+| Link type | Result `C:\Users\a.txt` becomes |
+|---|---|
+| `\\server\C` | `\\server\C\Users\a.txt` (a single-letter share is replaced by the result's drive: `D:\x` → `\\server\D\x`) |
+| `ftp://host` | `ftp://host/C/Users/a.txt` (segments percent-encoded) |
+| `/mnt/server` | `/mnt/server/C/Users/a.txt` (POSIX results: `/home/a` → `/mnt/server/home/a`) |
+| empty | unchanged |
+
+TLS for FTP and Everything's other ETP extensions are outside this subset; compatibility with
+Everything's own ETP server has not been verified.

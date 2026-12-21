@@ -5,6 +5,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 ## Unreleased
 
 ### Added
+- ETP client: Connect to Server and the Remote server startup index accept `etp://host:port` (findex's ETP/FTP server), and a Link type (`\\\\server\\C`, `ftp://host`, `/mnt/server`) turns remote result paths into openable and copyable ones.
 - Linux: when findex runs as root (the machine service), changes are watched with fanotify filesystem marks instead of one inotify watch per folder (no watch limit, far less memory on huge trees); it falls back to inotify when not permitted.
 - Small change batches publish a snapshot made of the shared base plus a small delta instead of rebuilding the whole index: one changed file now costs well under a millisecond at 1 million entries instead of a full rebuild, with identical search results and order (R17).
 - The indexer drops its mutable tree while idle and rebuilds it from the published snapshot when changes arrive, cutting idle memory from about 153 to 102 bytes per entry at 4 million entries (R214).
