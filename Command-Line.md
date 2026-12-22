@@ -119,6 +119,7 @@ system and architecture, **verifies it against `SHA256SUMS`** (a mismatch aborts
 anything), then replaces the findex programs in place. The previous versions are kept as `*.old` until
 the next update, and if anything fails halfway, every program is restored. Restart `findexd` and any
 open findex windows afterwards. Your configuration and index are never touched.
+See [Updating](Updating) for the desktop app and troubleshooting.
 
 ## Recipes
 

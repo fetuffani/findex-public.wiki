@@ -1,4 +1,9 @@
-# findex
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/fetuffani/findex-public/images/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/wiki/fetuffani/findex-public/images/logo.png" alt="Findex" width="480">
+  </picture>
+</p>
 
 **findex** finds files by name instantly, on Linux and Windows. It keeps a compact index of every file
 name in memory and shows results on every keystroke, even with millions of files. It is inspired by
@@ -30,7 +35,14 @@ voidtools *Everything* and understands most of its search syntax.
 - [ETP/FTP server](ETP-FTP-Server)
 - [Configuration](Configuration) — `config.toml` reference
 - [Daemon](Daemon) — `findexd`, instances, files on disk
+- [Updating](Updating)
 - [FAQ and troubleshooting](FAQ)
+
+## The project
+
+- [About findex](About): author, licence and credits
+- [Support findex](Donate): donations and other ways to help
+- [Changelog](Changelog)
 
 ## For contributors
 

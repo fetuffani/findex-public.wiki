@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/fetuffani/findex-public/wiki"><img src="https://raw.githubusercontent.com/wiki/fetuffani/findex-public/images/icon-256.png" alt="findex" width="72"></a></p>
+
 **[Home](Home)**
 
 **Using findex**
@@ -14,9 +16,14 @@
 **Setup**
 - [Configuration](Configuration)
 - [Daemon](Daemon)
+- [Updating](Updating)
 - [FAQ](FAQ)
 - [Changelog](Changelog)
 
 **Development**
 - [Building from source](Building-from-Source)
 - [Architecture](Architecture)
+
+**Project**
+- [About](About)
+- [Support findex](Donate)
