@@ -12,7 +12,7 @@ voidtools *Everything* and understands most of its search syntax.
 | | |
 |---|---|
 | ⚡ Instant name search | SIMD substring scan over an in-memory index, results pre-sorted by name, path, size and date |
-| 🔎 Rich syntax | `|` OR, `!` NOT, wildcards, `regex:`, `size:>1gb`, `dm:thisweek`, `ext:pdf;docx`, `dupe:`, … |
+| 🔎 Rich syntax | `\|` OR, `!` NOT, wildcards, `regex:`, `size:>1gb`, `dm:thisweek`, `ext:pdf;docx`, `dupe:`, … |
 | 🔄 Live | Changes on disk appear immediately (inotify / ReadDirectoryChangesW) |
 | 📄 Content search | `content:"quarterly report"` over text, Office, OpenDocument, HTML, EPUB, RTF |
 | 📊 Disk usage | Treemap, biggest folders, extension breakdown, system junk report |

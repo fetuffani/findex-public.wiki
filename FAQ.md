@@ -67,6 +67,19 @@ come up, the previous binaries are restored and the old daemon is started again.
 programs are renamed to `*.old` (a running `.exe` cannot be overwritten) and deleted the next time findex
 starts.
 
+### Is findex a replacement for Everything?
+
+No, it is not intended to be one. It was made to bring that way of searching to Linux.
+[Why findex exists](About#why-findex-exists) tells the story.
+
+### Is it made with AI?
+
+Yes, and it is maintained by someone who uses it every day. See [Made with AI](About#made-with-ai).
+
+### Is there a macOS version?
+
+Not yet. It is planned and may come soon.
+
 ### Is my data sent anywhere?
 
 No. Your index and searches stay on your computer. findex only goes online when you check for updates, which

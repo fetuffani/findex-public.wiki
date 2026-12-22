@@ -16,7 +16,7 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | | |
 |---|---|
 | **Author** | [fetuffani](https://github.com/fetuffani) |
-| **Systems** | Windows and Linux, 64-bit (x86-64) |
+| **Systems** | Windows and Linux, 64-bit (x86-64). [macOS](#macos) is planned |
 | **Languages** | English and Brazilian Portuguese |
 | **Written in** | Rust, with a [Slint](https://slint.dev) desktop interface |
 | **Licence** | Free to use. The downloads are under MIT or Apache-2.0, at your choice |
@@ -25,6 +25,26 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | **Privacy** | No telemetry and no account. The index stays on your computer ([details](FAQ#is-my-data-sent-anywhere)) |
 | **Downloads** | [Releases](https://github.com/fetuffani/findex-public/releases) |
 | **What's new** | [Changelog](Changelog) |
+
+## Why findex exists
+
+I use [*Everything*](https://www.voidtools.com) regularly on Windows, and it became part of how I work. When I
+migrated to Linux, my workflow demanded an app like it. findex was designed to be that app on Linux.
+
+It is **not intended to be a replacement for Everything**. If you are on Windows and Everything already does what you
+need, keep using it.
+
+## Made with AI
+
+Yes, findex is made with AI: the code is written with Claude and Codex, under my direction. It is also
+maintained, because it is the app I use every day: when something breaks, it breaks for me too.
+
+If you would rather not use it only because it is made with AI, that is fine, no problem.
+
+## macOS
+
+A macOS version is planned and may come soon. There is no download and no date yet. News will appear in the
+[Changelog](Changelog).
 
 ## In the app
 

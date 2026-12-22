@@ -53,6 +53,10 @@ The GUI needs an X11 or Wayland session with fontconfig available, which every d
 Unzip to a folder such as `C:\Program Files\findex`, add it to `PATH` if you want the CLI, and start
 `findexd.exe`. To start it at login, put a shortcut to `findexd.exe` in `shell:startup`.
 
+## macOS
+
+Not available yet. A macOS version is planned and may come soon; the [Changelog](Changelog) will announce it.
+
 ## Just the app
 
 `findexd` is optional. If it isn't running, `findex-gui` runs the indexer itself: it loads the saved
