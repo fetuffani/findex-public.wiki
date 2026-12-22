@@ -33,6 +33,13 @@ Options → Search, so `Copy (2)` finds "Copy (2).txt". The same page can expand
 With wildcards the **whole name** must match: `*.txt` matches `notes.txt`, `rep*` matches names starting with
 `rep`. `*.ext` is optimized to an extension lookup.
 
+## Completion while typing
+
+The search box suggests functions, macros and modifiers for the word you are typing (`d` offers `dm:`, `dc:`,
+`da:`, `doc:`...) and, right after a function, its values: `dm:` offers `today`, `lastweek`, `2025-02`...,
+`size:` offers `tiny`, `>1mb`..., `ext:`, `attrib:`, `sort:` and `type:` offer their own. Up/Down choose, Tab
+accepts (Enter too once you moved with Up/Down), Esc closes, a click accepts. Turn it off in Options → Search.
+
 ## Modifiers
 
 Put before a term, e.g. `case:Readme`, or group them: `case:ww:Main`.

@@ -204,6 +204,10 @@ See [Disk usage](Disk-Usage).
 | Tools | Options… (Ctrl+P) |
 | Help | Search Syntax (F1), Regex Syntax, Command Line Options, Check for Updates…, Donate, About (Ctrl+F1) |
 
+**Filter completion** (on by default, Options → Search → "Suggest search functions while typing") pops up search
+functions and their values under the search box as you type, e.g. `pic: dm:` offers `today`, `lastweek`,
+`2025-02`...; see [Search Syntax](Search-Syntax). It never takes focus from the search box.
+
 **Search history** is off by default. Turn it on in Options → History; searches you commit to (Enter, opening
 a result, or pausing for three seconds) are then suggested under the search box as you type. You can choose
 how long to keep them, how to sort them, and clear them at any time.
