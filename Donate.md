@@ -16,9 +16,10 @@ keep development going.
 | Method | Good for | Status |
 |---|---|---|
 | **GitHub Sponsors** | One-time or monthly, with a GitHub account | 🚧 Coming soon |
-| **Bitcoin** | One-time, without an account | 🚧 Coming soon |
-| **PayPal** | One-time, with a PayPal account | 🚧 Coming soon |
+| **Patreon** | Monthly, with a Patreon account | 🚧 Coming soon |
 | **Stripe** | One-time, by card | 🚧 Coming soon |
+| **PayPal** | One-time, with a PayPal account | 🚧 Coming soon |
+| **Bitcoin** | One-time, without an account | 🚧 Coming soon |
 
 ## Other ways to help
 
