@@ -43,8 +43,3 @@ voidtools *Everything* and understands most of its search syntax.
 - [About findex](About): author, licence and credits
 - [Support findex](Donate): donations and other ways to help
 - [Changelog](Changelog)
-
-## For contributors
-
-- [Building from source](Building-from-Source)
-- [Architecture](Architecture)

@@ -16,11 +16,12 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | | |
 |---|---|
 | **Author** | [fetuffani](https://github.com/fetuffani) |
-| **Systems** | Windows and Linux, x64 and ARM64 |
+| **Systems** | Windows and Linux, 64-bit (x86-64) |
 | **Languages** | English and Brazilian Portuguese |
 | **Written in** | Rust, with a [Slint](https://slint.dev) desktop interface |
-| **Licence** | MIT or Apache-2.0, at your choice |
-| **Price** | Free, with every feature included. [Donations](Donate) are optional |
+| **Licence** | Free to use. The downloads are under MIT or Apache-2.0, at your choice |
+| **Source code** | Not public at the moment. This repository holds the downloads, the documentation and the issue tracker |
+| **Price** | Free, with every feature included. [Supporting it](Donate) is optional |
 | **Privacy** | No telemetry and no account. The index stays on your computer ([details](FAQ#is-my-data-sent-anywhere)) |
 | **Downloads** | [Releases](https://github.com/fetuffani/findex-public/releases) |
 | **What's new** | [Changelog](Changelog) |
@@ -40,8 +41,12 @@ the steps to reproduce it. If findex closed unexpectedly, attach `crash.log` fro
 
 - [voidtools *Everything*](https://www.voidtools.com), whose instant search and search syntax inspired findex.
   findex is an independent project and is not affiliated with voidtools.
-- [Slint](https://slint.dev), used under its royalty-free licence, and the authors of the open-source Rust
-  libraries findex is built on.
+- The authors of the open-source Rust libraries findex is built on. Their licences come with each download, in
+  `THIRD-PARTY-NOTICES.txt`.
+- [Slint](https://slint.dev), the toolkit behind the desktop interface, used under the Slint Royalty-free Desktop,
+  Mobile, and Web Applications License.
+
+<a href="https://slint.dev"><img src="https://raw.githubusercontent.com/wiki/fetuffani/findex-public/images/made-with-slint.png" alt="Made with Slint" height="80"></a>
 
 ## Logo and icon
 

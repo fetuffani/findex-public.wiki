@@ -20,10 +20,6 @@
 - [FAQ](FAQ)
 - [Changelog](Changelog)
 
-**Development**
-- [Building from source](Building-from-Source)
-- [Architecture](Architecture)
-
 **Project**
 - [About](About)
 - [Support findex](Donate)

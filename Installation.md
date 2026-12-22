@@ -22,7 +22,8 @@ Each archive contains:
 ## Linux
 
 ```sh
-tar xzf findex-*-linux-gnu.tar.gz
+tar xzf findex-*-linux-x86_64.tar.gz
+cd findex-*-linux-x86_64
 sudo install -m755 findex findexd findex-gui findex-server /usr/local/bin/
 ```
 
