@@ -61,6 +61,8 @@ the steps to reproduce it. If findex closed unexpectedly, attach `crash.log` fro
 
 - [voidtools *Everything*](https://www.voidtools.com), whose instant search and search syntax inspired findex.
   findex is an independent project and is not affiliated with voidtools.
+  It is not intended to be a replacement for voidtools Everything: it is just another app that coexists with it
+  and may be helpful to anyone willing to use it.
 - The authors of the open-source Rust libraries findex is built on. Their licences come with each download, in
   `THIRD-PARTY-NOTICES.txt`.
 - [Slint](https://slint.dev), the toolkit behind the desktop interface, used under the Slint Royalty-free Desktop,
