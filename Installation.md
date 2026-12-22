@@ -7,8 +7,10 @@ Download the archive for your system from the
 |---|---|
 | Linux x86_64 | `findex-<version>-linux-x86_64.tar.gz` |
 | Windows x86_64 | `findex-<version>-windows-x86_64.zip` |
+| Windows ARM64 and Linux ARM64 | Planned, not available yet |
+| macOS | [Planned](#macos), not available yet |
 
-ARM64 builds for both systems are planned.
+Not sure which one? Most PCs are x86_64.
 
 Each archive contains:
 
@@ -22,8 +24,8 @@ Each archive contains:
 ## Linux
 
 ```sh
-tar xzf findex-*-linux-x86_64.tar.gz
-cd findex-*-linux-x86_64
+tar xzf findex-*-linux-*.tar.gz
+cd findex-*-linux-*/
 sudo install -m755 findex findexd findex-gui findex-server /usr/local/bin/
 ```
 

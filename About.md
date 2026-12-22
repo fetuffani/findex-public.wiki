@@ -16,7 +16,7 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | | |
 |---|---|
 | **Author** | [fetuffani](https://github.com/fetuffani) |
-| **Systems** | Windows and Linux, 64-bit (x86-64). [macOS](#macos) is planned |
+| **Systems** | Windows and Linux, x86_64. ARM64 and [macOS](#macos) are planned |
 | **Languages** | English and Brazilian Portuguese |
 | **Written in** | Rust, with a [Slint](https://slint.dev) desktop interface |
 | **Licence** | Free to use. The downloads are under MIT or Apache-2.0, at your choice |
