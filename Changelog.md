@@ -145,6 +145,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
   leave obsolete snapshots cached after the desktop has replaced their results.
 
 ### Fixed
+- A connection to the indexer cut inside a message header is reported as an error instead of a normal close.
 - Folders added after a first run (or after an older or empty saved index) now show their files while the scan is still running, and a restart or Force update no longer leaves 0 results until the whole scan ends; a rescan of folders that are already indexed still keeps the old complete index visible until it finishes.
 - Network and FUSE mounts below an indexed folder (nfs, cifs, 9p, fuse.*, desktop portals, gvfs) are skipped by default and can no longer stall the scan (`exclude_network_mounts`, Options → Exclude); a mount you add as a folder is still indexed. The scanner uses at least four reader threads.
 - A folder written with a trailing slash ("/home/me/") is stored and shown without it, and its folder settings, volume matching and exclusions apply either way.
