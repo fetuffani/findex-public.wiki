@@ -1,5 +1,8 @@
 # ETP/FTP server
 
+> This connects **findex to findex**. It is not compatible with Everything's ETP server or client, and that
+> compatibility is not planned at the moment. Any FTP program can browse and download files.
+
 Open **Tools → Options → ETP/FTP server**, enable the server and click Apply.
 The default address is `127.0.0.1:2121`, using an unprivileged port.
 To listen on all IPv4 interfaces, enter `0.0.0.0:2121` and set a user name
@@ -41,8 +44,7 @@ is enabled. Active transfers and filesystem writes are unsupported.
 Everything's ETP is FTP extended with search commands, as described in the
 [Everything ETP documentation](https://voidtools.com/support/everything/etp).
 findex follows this general model and standard passive FTP commands.
-The QUERY command and its reply format below are the findex-specific subset.
-Compatibility with the Everything ETP client has not been established.
+The QUERY command and its reply format below are specific to findex, so Everything cannot use them.
 
 After login, send a query using the normal findex [search syntax](Search-Syntax):
 
@@ -80,5 +82,4 @@ server is connected (HTTP or ETP):
 | `/mnt/server` | `/mnt/server/C/Users/a.txt` (POSIX results: `/home/a` → `/mnt/server/home/a`) |
 | empty | unchanged |
 
-TLS for FTP and Everything's other ETP extensions are outside this subset; compatibility with
-Everything's own ETP server has not been verified.
+TLS for FTP and Everything's own ETP commands are not supported.
