@@ -41,5 +41,6 @@ voidtools *Everything* and understands most of its search syntax.
 ## The project
 
 - [About findex](About): author, licence and credits
+- [Licence](License): what you can and cannot do
 - [Support findex](Donate): donations and other ways to help
 - [Changelog](Changelog)

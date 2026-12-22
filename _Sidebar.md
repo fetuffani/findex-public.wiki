@@ -22,4 +22,5 @@
 
 **Project**
 - [About](About)
+- [Licence](License)
 - [Support findex](Donate)

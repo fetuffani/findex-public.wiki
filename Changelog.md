@@ -131,6 +131,7 @@ All notable changes to findex. *Unreleased* is on the main development branch an
   bracket grouping, environment variables, slash replacement).
 
 ### Changed
+- findex is now freeware: free for everyone, including companies, but it may not be modified or sold. Earlier versions stay under MIT or Apache-2.0.
 - Fetch large selections in the background for file actions and selection size totals.
 - IPC protocol 3: the app, CLI and server must match the running findex service version; a mismatch says to restart or update it.
 - Memory use cut by about a third (≈190 instead of ≈300 bytes per file) and the index file by about 40% on Windows.

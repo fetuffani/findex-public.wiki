@@ -19,7 +19,7 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | **Systems** | Windows and Linux, x86_64. ARM64 and [macOS](#macos) are planned |
 | **Languages** | English and Brazilian Portuguese |
 | **Written in** | Rust, with a [Slint](https://slint.dev) desktop interface |
-| **Licence** | Free to use. The downloads are under MIT or Apache-2.0, at your choice |
+| **Licence** | [Freeware](License): free for everyone, including companies |
 | **Source code** | Not public at the moment. This repository holds the downloads, the documentation and the issue tracker |
 | **Price** | Free, with every feature included. [Supporting it](Donate) is optional |
 | **Privacy** | No telemetry and no account. The index stays on your computer ([details](FAQ#is-my-data-sent-anywhere)) |
