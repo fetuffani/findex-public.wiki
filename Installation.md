@@ -7,7 +7,7 @@ Download the archive for your system from the
 |---|---|
 | Linux x86_64 | `findex-<version>-linux-x86_64.tar.gz`, or a package: `findex-search_<version>_amd64.deb`, `findex-search-<version>-1.x86_64.rpm` |
 | Linux ARM64 | the packages `findex-search_<version>_arm64.deb` and `findex-search-<version>-1.aarch64.rpm` when the release lists them |
-| Windows x86_64 | `findex-<version>-windows-x86_64.zip` |
+| Windows x86_64 | `findex-<version>-windows-x86_64.zip` ([0.3.1](https://github.com/fetuffani/findex-public/releases/tag/v0.3.1) is the latest for Windows) |
 | Windows ARM64 and Linux ARM64 | Planned, not available yet |
 | macOS | [Planned](#macos), not available yet |
 
@@ -32,6 +32,8 @@ Easiest for Debian, Ubuntu, Linux Mint, Fedora and relatives. Download the file 
 | Debian, Ubuntu, Linux Mint, Pop!_OS | `sudo apt install ./findex-search_<version>_amd64.deb` |
 | Fedora, RHEL and relatives | `sudo dnf install ./findex-search-<version>-1.x86_64.rpm` |
 | openSUSE | `sudo zypper install ./findex-search-<version>-1.x86_64.rpm`. zypper warns that the package is unsigned and asks whether to continue: findex packages are not signed with an OpenPGP key (see below). |
+
+From version 0.3.2 on, copies installed this way update from the app (Help → Check for Updates) or with `findex update`: they ask for your administrator password and install the new package for you, see [Updating](Updating#installed-from-a-deb-or-rpm-package-032-and-later). Coming from 0.3.1 or older, install the new package by hand once with the commands above.
 
 Use `./` before the file name, so that apt and dnf read the file instead of looking for a package by name.
 The package puts the programs in `/usr/lib/findex-search`, links them in `/usr/bin`, and adds the menu entry, icon and a

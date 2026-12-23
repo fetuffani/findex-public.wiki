@@ -4,6 +4,25 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ## Unreleased
 
+### Fixed
+- Closing the window or quitting while findex is indexing no longer freezes it (R251): the window and tray icon disappear at once and every long job (folder scan, watcher set-up, content extraction and scheduling, disk-usage history, waiting for extractor processes) is cancelled through one shared token. The process ends within about a second in normal cases; `findexd` reacts to SIGTERM and to a service stop the same way. A cancelled scan never replaces a good saved index with a partial one (the saved index is left as it was; a cancelled first scan is saved as partial and resumed), saves stay atomic and a save in progress finishes, settings are always saved, a cancelled job is not reported as an error, and the next start gives complete results.
+## 0.3.2 - 2026-12-23
+
+Published for Linux x86_64 only (`.tar.gz` and `.deb`); Windows stays on 0.3.1 until GitHub Actions builds it again.
+
+### Changed
+- With the machine-wide service each person sees only the names they may list (R252): search results, counts, totals, sorting, selection, exports, duplicates, recent changes, content search, statistics and the live indexing counters are limited to folders you can enter and list (groups and ACLs included); the name of a folder you cannot enter still appears, with its total size and nothing counted inside. The service keeps one cached set of visible folders per account, so searches stay as fast; `chmod`, ownership and ACL changes are noticed through the folder watcher, and everything is re-checked at least every 30 seconds. Properties that need the service to read files as root are not available to ordinary users through it. Protocol 6.
+- Linux, machine-wide service: **View → Show files of all users…** shows everybody's names for that window after an administrator password (polkit action `io.github.fetuffani.findex.see-all`, never remembered). A red bar shows the mode; it ends when turned off, when the window or connection closes, or after 15 minutes without a search, and the results are replaced at every change. It never applies to other windows, the command line or the HTTP and ETP/FTP servers, and the service logs who turned it on and off. Not offered on Windows yet.
+- Windows: the findex service can only be installed from a folder that ordinary users cannot change (R255), as on Linux. The program and every folder above it must be owned and changeable only by SYSTEM, Administrators and TrustedInstaller (a drive root that lets users create folders does not matter); when this cannot be read the service is refused. The checkbox is disabled with an explanation, and the elevated installer checks again itself.
+- The findex entries in the Nemo menu use the one-colour icon, like the tray.
+
+### Added
+- Copies installed from the `.deb` or `.rpm` update from the app (R250): Help → Check for Updates, the startup offer and `findex update` download the package with `SHA256SUMS` and its signature, check them, ask for the administrator password (pkexec; sudo in a terminal) and install it with apt (dpkg as a fallback), dnf or zypper. The administrator part, `findexd --install-package DIR`, trusts nothing it is given: it must run as root from a root-owned folder, copies the three files into a root-only folder (no symbolic links, size limits) and verifies the signature with the keys built in, the checksum, the file name, the package's own name, architecture and version (strictly newer than the installed one) on the copies, with a cleaned environment and no way to change keys or URLs. Failures (password closed or refused, no pkexec, offline, verification, busy package system, package manager error, unsupported distribution) change nothing and offer the downloads page. After an install findex offers to restart itself and restarts `findexd`. A polkit policy gives the password window a clear message. Coming from 0.3.1 or older, install the new package by hand once.
+- `findex-pkg` crate (signature and checksum checks, package metadata for `.deb` and `.rpm`, the administrator helper) and `scripts/test-package-update.sh` (end-to-end test in Debian, Ubuntu and Fedora containers with throwaway keys).
+
+### Fixed
+- Disk usage and `findex du` work with the machine-wide service again (R253). The service now prepares, for each person, a copy of the index with only the folders that person may list, checked with their own permissions (groups and ACLs included); a folder they may not list shows by name with its total size, closed, with no contents, no counts and no way in, and one grey block in the treemap. Reports leave closed folders out while the disk total includes them. Growth history of the service is kept in the person's own data folder. Protocol 5 (`ReducedIndex`); an older service gets a clear "update the service" message. Options → Indexes says when the saved options do not affect the machine-wide service.
+
 ## 0.3.1 - 2026-12-23
 
 ### Added

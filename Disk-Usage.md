@@ -84,6 +84,15 @@ the signed logical-byte change, largest increases first. Newly tracked directori
 size and a blank change. Previously tracked directories that shrank below the threshold still appear.
 
 
+## Folders you may not open (machine-wide service)
+
+When findex runs through the machine-wide service, Disk usage shows the folders you may list. A folder you may
+not list (for example another person's home under `/home`) is still shown by name with its total size, greyed and
+marked "closed": it cannot be opened and the treemap draws it as one block. Nothing inside it, not even how many
+files it holds, is shown, and reports (largest files, extensions, junk, duplicates, growth) leave it out, while the
+total of the disk still counts it. `findex du PATH` on such a folder says it is closed. Administrators see
+everything. Growth history is recorded in your own data folder.
+
 ## Linux packages
 
 ```sh

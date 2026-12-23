@@ -15,7 +15,7 @@ It never installs anything without asking.
   never delays the window, and no file names or search terms are sent. Untick the option to turn it off; your
   choice is kept. Runs started with an explicit `-root` or `--file-list` never check.
 
-Afterwards, restart any open findex window to use the new version.
+Afterwards, restart any open findex window to use the new version (for `.deb` and `.rpm` copies, findex offers to do it).
 
 ## From the command line
 
@@ -25,12 +25,46 @@ Afterwards, restart any open findex window to use the new version.
 | `findex update -check` | only report whether there is one |
 | `findex update -prerelease` | include pre-releases |
 
-## Installed with a package manager
+## Installed from a .deb or .rpm package (0.3.2 and later)
 
 Copies installed from the `.deb` or `.rpm` contain a file named `findex.managed` next to the programs. They never
-replace their own files: Check for Updates and `findex update` still say when a newer version exists. Download the new
-package from the [releases page](https://github.com/fetuffani/findex-public/releases) and install it over the old one,
-for example `sudo apt install ./findex-search_0.3.1_amd64.deb`. Your settings and index are kept.
+replace their own files; the package manager does it, and findex asks for it:
+
+1. **Help → Check for Updates…** (or the check on startup) shows the new version with an **Install** button.
+   `findex update` does the same in a terminal.
+2. findex downloads the `.deb` or `.rpm` for your processor, `SHA256SUMS` and its signature into a private folder
+   and checks them **before** asking for anything: the signature (with the key built into findex), the checksum,
+   the package name, the processor and that the version is newer.
+3. You are asked for your **administrator password**: a window from your desktop for the app (pkexec), the
+   terminal for `findex update` (sudo; pkexec when there is no terminal). The password is asked every time.
+4. The part that runs as administrator is `findexd --install-package`, a program that only the administrator can
+   change. It does not trust the downloaded files: it copies them into a folder only the administrator can read,
+   checks everything again there and then installs that copy with `apt` (Debian, Ubuntu, Linux Mint, Pop!_OS) or
+   `dnf` (Fedora and relatives; `zypper` on openSUSE). It never removes other packages, never changes the system's
+   package settings, and keeps the configuration files you edited.
+5. If the findex service or `findexd` was running, it is started again on the new version. findex then asks
+   **Restart findex now** or **Later**. Your settings and index are kept.
+
+If anything goes wrong, nothing is changed and the dialog says why and offers **Open the downloads page**:
+
+| What you see | Meaning | What to do |
+|---|---|---|
+| password window closed | you cancelled | try again |
+| "The password was not accepted" | wrong password, or the account is not an administrator | try again, ask an administrator, or install the package by hand |
+| "cannot ask for the administrator password" | `pkexec` and `sudo` are missing | install the package by hand |
+| "did not pass the checks" | checksum, name, processor or version did not match | download from the releases page |
+| "could not confirm that this update comes from the author" | signature | [The update could not be verified](Update-Not-Verified) |
+| "another program is using the package system" | apt, dpkg, dnf or a software centre is running | wait for it to finish, try again |
+| "package manager could not install" | for example a missing dependency | the message has the manager's last lines |
+| "no supported package manager" | not apt, dnf or zypper | install by hand |
+
+**Coming from 0.3.1 or older:** those versions lack the part that runs as administrator, so update **by hand once**:
+download the new package from the [releases page](https://github.com/fetuffani/findex-public/releases) and install
+it over the old one, for example `sudo apt install ./findex-search_<version>_amd64.deb` or
+`sudo dnf install ./findex-search-<version>-1.x86_64.rpm`. From 0.3.2 on the app can do it itself.
+
+Other channels (the AUR, Homebrew, Chocolatey, winget, Microsoft Store, snap) keep updating through their own tool;
+findex only tells you how.
 
 ## What happens during an update
 

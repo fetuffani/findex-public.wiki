@@ -31,6 +31,10 @@ Stop it with `findex daemon-stop` (Linux or Windows), Ctrl+C or `SIGTERM` on Lin
 The CLI acknowledges the shutdown request immediately. The updater waits for the daemon to exit before swapping
 binaries and falls back to platform process control if the IPC shutdown fails.
 
+Stopping cancels the background jobs (folder scan, watcher set-up, content extraction) instead of waiting for them,
+so the process normally ends within about a second. A scan that was cancelled never replaces the saved index: the
+last complete index stays on disk and the next start catches up with it. A save that has begun always finishes.
+
 ## Instances
 
 `--instance work` (or `FINDEX_INSTANCE=work`) gives a daemon its own config, data folder and socket.
@@ -74,11 +78,43 @@ the pipe, and LocalSystem and administrators control its server instances.
 
 Install the binaries in an administrator-controlled directory before enabling the service. The
 service uses the installed daemon executable. On Linux, installation checks that the executable and
-its parent directories are owned by root and writable only by root. Updates to an administrator-owned
-installation and service restart require administrator permission. Local users can query the shared index, including
-filenames and indexed metadata from locations they normally cannot read. Only enable it on
-machines where this is acceptable. Service shutdown, rescan and forced index saving are restricted
-on its IPC endpoint. Use the service manager for lifecycle operations.
+its parent directories are owned by root and writable only by root. On Windows it checks the owner and permissions of `findexd.exe` and of every folder above it: only SYSTEM, Administrators and TrustedInstaller may be able to change, delete or take ownership of them (the program's own folder also may not accept new files). A drive root that lets users create folders is fine; Program Files qualifies. If this cannot be determined the service is refused. Updates to an administrator-owned
+installation and service restart require administrator permission. Each person who queries the shared index
+sees only the names they could list themselves (see "What each person sees" below). Service shutdown, rescan
+and forced index saving are restricted on its IPC endpoint. Use the service manager for lifecycle operations.
+
+**What each person sees (R252).** The service identifies who is asking from the connection itself (on Linux
+from the kernel, on Windows from the pipe client), never from what the program says. Search results, counts,
+totals, sorting, selection, exports, duplicates, recent changes, content search, statistics and the live
+indexing counters are limited to entries whose containing folder you may list and whose parent folders you may
+all enter, groups and ACLs included. The name of a folder you may not enter is shown (its parent is listable),
+with its total size and no counts of what it holds. When in doubt the name is hidden. Properties that need the
+service to open the files (tags, hashes, image sizes) and the contents of files you may not read are not
+available through the service. Root sees everything. The service checks permissions folder by folder, once,
+and keeps the answer per account; a `chmod`, ownership or ACL change on a folder is noticed through the folder
+watcher within moments, and everything is checked again at least every 30 seconds in the background (so a change
+the watcher cannot report, such as group membership, takes at most about that long). Your own per-user service
+and the app's built-in index are not filtered: they are yours.
+
+**Show files of all users (Linux).** With the machine-wide service, **View → Show files of all users…** asks the
+system for an administrator password (polkit action `io.github.fetuffani.findex.see-all`, never remembered) for
+that window only. A red bar shows that the mode is on; turning it off, closing the window, losing the
+connection or 15 minutes without a search end it, and the results on screen are replaced each time the mode
+changes. The service logs who turned it on and off. Other windows, the command line, the HTTP server and the
+ETP/FTP server never inherit it, and opening a file still follows its normal permissions. Disk usage is not
+affected by the mode. If findex was installed without its polkit policy file
+(`io.github.fetuffani.findex.policy`) the service says so and the mode stays off. On Windows the menu item is
+not offered yet.
+
+**Disk usage with the service (R253).** The Disk usage tab and `findex du` ask the service for a copy of
+the index reduced to what *you* may see. The service identifies the process on the other end of the socket
+(on Linux from the kernel, on Windows from the pipe client) and checks every folder with that person's own
+permissions, including groups and ACLs. Folders you may list show their contents as usual. A folder you may not
+list still appears by name in its parent, with its total size, but closed: no contents, no counts, it cannot be
+entered and it is one grey block in the treemap. Reports use only what you can see; the total of the disk still
+includes closed folders. Administrators (root, or an elevated Windows token) see everything. Your growth
+history is kept in your own data folder. An older service that does not know this request makes the
+Disk usage tab say that the service must be updated.
 
 Default clients prefer the running machine service. Explicit instances and `FINDEX_SOCKET` retain
 their separate endpoint. The desktop uses its embedded index when the service is unavailable.
