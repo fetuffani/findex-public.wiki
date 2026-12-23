@@ -6,8 +6,7 @@ Download the archive for your system from the
 | System | File |
 |---|---|
 | Linux x86_64 | `findex-<version>-linux-x86_64.tar.gz`, or a package: `findex-search_<version>_amd64.deb`, `findex-search-<version>-1.x86_64.rpm` |
-| Linux ARM64 | the packages `findex-search_<version>_arm64.deb` and `findex-search-<version>-1.aarch64.rpm` when the release lists them |
-| Windows x86_64 | `findex-<version>-windows-x86_64.zip` ([0.3.1](https://github.com/fetuffani/findex-public/releases/tag/v0.3.1) is the latest for Windows) |
+| Windows x86_64 | `findex-<version>-windows-x86_64.zip` ([0.3.1](https://github.com/fetuffani/findex-public/releases/tag/v0.3.1) is the latest for Windows). An installer (`.msi`) is [planned, not published yet](#windows) |
 | Windows ARM64 and Linux ARM64 | Planned, not available yet |
 | macOS | [Planned](#macos), not available yet |
 
@@ -82,8 +81,22 @@ The GUI needs an X11 or Wayland session with fontconfig available, which every d
 
 ## Windows
 
-Unzip to a folder such as `C:\Program Files\findex`, add it to `PATH` if you want the CLI, and start
-`findexd.exe`. To start it at login, put a shortcut to `findexd.exe` in `shell:startup`.
+**The `.msi` installer is planned and not published yet** (it is written, but nobody has built or run it on Windows;
+the first releases that carry it will say so). Until then use the `.zip`.
+
+**`.zip` (portable, available now):** unzip to a folder such as `C:\Program Files\findex`, add it to `PATH` if you want
+the CLI, and start `findexd.exe`. To start it at login, put a shortcut to `findexd.exe` in `shell:startup`. A copy from
+the `.zip` updates itself from the app.
+
+**`.msi` (planned):** `findex-<version>-windows-x86_64.msi` (or `-arm64`) installs for all users into
+`C:\Program Files\findex`, with a Start menu shortcut, an optional desktop shortcut and an optional **Findex service**
+feature (off by default; it can also be turned on later from Options). Double-click it, or install silently with
+`msiexec /i findex-<version>-windows-x86_64.msi /qn`; add `ADDLOCAL=ALL` to include the service. The installer is in
+English. A newer `.msi` installs over an older one, and an older one is refused; uninstall from **Settings → Apps**
+keeps your settings and index. Because it is not signed with a Windows certificate, SmartScreen may warn: the
+signature that matters is the one on `SHA256SUMS`, which findex checks itself ([docs](Updating)). If you already
+turned the service on from a `.zip` folder, installing the service feature moves it to the protected copy in
+Program Files.
 
 ## macOS
 

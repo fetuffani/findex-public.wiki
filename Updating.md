@@ -63,6 +63,32 @@ download the new package from the [releases page](https://github.com/fetuffani/f
 it over the old one, for example `sudo apt install ./findex-search_<version>_amd64.deb` or
 `sudo dnf install ./findex-search-<version>-1.x86_64.rpm`. From 0.3.2 on the app can do it itself.
 
+## Installed from the Windows .msi (planned, not published yet)
+
+> The `.msi` is written but has never been built or run on Windows, and no release carries it yet. This section
+> describes what it is designed to do and will be corrected after the first real test.
+
+A copy installed from the `.msi` has `findex.managed` containing `msi`. Like the `.deb`/`.rpm` above, it never replaces
+its own files; Windows Installer does, and findex asks for it:
+
+1. **Help → Check for Updates…**, the startup offer or `findex update` finds a newer release that has the `.msi` for
+   your processor (`findex-<version>-windows-x86_64.msi` or `-arm64.msi`).
+2. findex downloads it with `SHA256SUMS` and its signature and checks them **before** asking for anything: the
+   signature with the key built into findex, the checksum, the name and that the version is newer.
+3. Windows asks for **administrator permission** (the UAC prompt). Only the installed `findexd.exe`, which ordinary
+   users cannot change, is started with it (`findexd --install-package`). It refuses unless it sits in a folder only
+   administrators can change, copies the files into a folder only administrators can use, checks everything again on
+   the copies and runs `msiexec` on the copy.
+4. The installation replaces the programs, so **findex closes during it and opens again by itself** as you (not as
+   administrator). A running findex service is stopped before its file is replaced and started again; your own
+   background `findexd` is stopped first. Your settings and index are kept.
+5. If Windows could not replace a file that was in use it says so: restart Windows to finish.
+
+Errors leave the installed version untouched: the prompt refused, an account that is not an administrator, a failed
+check ("did not pass the checks", or the [unverified release](Update-Not-Verified) page), or another installation
+running (wait and try again). **Installing a service from a `.zip` folder first:** the `.msi` replaces that service by
+one that runs from `C:\Program Files\findex`.
+
 Other channels (the AUR, Homebrew, Chocolatey, winget, Microsoft Store, snap) keep updating through their own tool;
 findex only tells you how.
 

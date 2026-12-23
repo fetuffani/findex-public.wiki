@@ -4,6 +4,30 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-23
+
+Published for Linux x86_64 only (`.tar.gz` and `.deb`); Windows stays on 0.3.1 until GitHub Actions builds it again.
+
+### Changed
+- With the machine-wide service each person sees only the names they may list (R252): search results, counts, totals, sorting, selection, exports, duplicates, recent changes, content search, statistics and the live indexing counters are limited to folders you can enter and list (groups and ACLs included); the name of a folder you cannot enter still appears, with its total size and nothing counted inside. The service keeps one cached set of visible folders per account, so searches stay as fast; `chmod`, ownership and ACL changes are noticed through the folder watcher, and everything is re-checked at least every 30 seconds. Properties that need the service to read files as root are not available to ordinary users through it. Protocol 6.
+- Linux, machine-wide service: **View → Show files of all users…** shows everybody's names for that window after an administrator password (polkit action `io.github.fetuffani.findex.see-all`, never remembered). A red bar shows the mode; it ends when turned off, when the window or connection closes, or after 15 minutes without a search, and the results are replaced at every change. It never applies to other windows, the command line or the HTTP and ETP/FTP servers, and the service logs who turned it on and off. Disk usage opens every folder in this mode, and nothing seen that way is kept in the person's growth history. Not offered on Windows yet.
+- Windows: the findex service can only be installed from a folder that ordinary users cannot change (R255), as on Linux. The program and every folder above it must be owned and changeable only by SYSTEM, Administrators and TrustedInstaller (a drive root that lets users create folders does not matter); when this cannot be read the service is refused. The checkbox is disabled with an explanation, and the elevated installer checks again itself.
+
+### Added
+- Windows `.msi` installer (R256), **written but never built or run on Windows**: per machine into Program Files, Start menu
+  shortcut, optional desktop shortcut and optional findex service, upgrade over older versions (older ones refused),
+  uninstall that keeps settings and index; `findex-<version>-windows-x86_64.msi` and `-windows-arm64.msi` will be built
+  by GitHub Actions and listed in `SHA256SUMS`. Copies installed from it update from the app: the new `.msi` is
+  downloaded and verified, then installed after the UAC prompt by the installed `findexd --install-package`. The NSIS
+  installer is retired; winget manifests use the `.msi`.
+- `findexd --install-service` moves an existing Windows service to the program that runs it (for example one made earlier
+  from a `.zip` folder), and `findexd --stop-service` stops it for the installer.
+
+### Fixed
+- Closing the window or quitting while findex is indexing no longer freezes it (R251): the window and tray icon disappear at once and every long job (folder scan, watcher set-up, content extraction and scheduling, disk-usage history, waiting for extractor processes) is cancelled through one shared token. The process ends within about a second in normal cases; `findexd` reacts to SIGTERM and to a service stop the same way. A cancelled scan never replaces a good saved index with a partial one (the saved index is left as it was; a cancelled first scan is saved as partial and resumed), saves stay atomic and a save in progress finishes, settings are always saved, a cancelled job is not reported as an error, and the next start gives complete results.
+
+- A click on a menu entry was lost when a file changed on disk while the menu was open: the menu closed and nothing happened. The menu bar and the right-click menus no longer depend on the results list.
+
 ## 0.3.2 - 2026-12-23
 
 Published for Linux x86_64 only (`.tar.gz` and `.deb`); Windows stays on 0.3.1 until GitHub Actions builds it again.
