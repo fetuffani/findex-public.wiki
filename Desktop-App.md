@@ -282,7 +282,7 @@ starts it rewrites entries made by an older version (old icon, moved program); i
 not turn on and never touches files it did not write.
 
 **findex service** (Options → General) needs findex installed in a folder only administrators can change, such as
-`/opt/findex` on Linux or Program Files on Windows, next to `findexd`. In any other place the checkbox is disabled and says so: findex indexes by itself
+`/opt/findex`, next to `findexd`. In any other place the checkbox is disabled and says so: findex indexes by itself
 without the service.
 
 **Links:** with *Options → General → Open findex:// links* ticked, a link such as
