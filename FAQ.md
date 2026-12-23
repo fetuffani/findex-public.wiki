@@ -95,8 +95,9 @@ Not yet. It is planned and may come soon.
 
 ### Is my data sent anywhere?
 
-No. Your index and searches stay on your computer. findex only goes online when you check for updates, which
-contacts GitHub, or connect to a server you choose. The HTTP server only listens on localhost unless you
+No. Your index and searches stay on your computer. findex only goes online to look for updates (it contacts
+GitHub at startup, at most once a day, to see whether a new version exists; you can turn that off in
+Options → General, and no file names are sent) or when you connect to a server you choose. The HTTP server only listens on localhost unless you
 configure it otherwise.
 
 ## Where are the index and the logs?

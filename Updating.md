@@ -7,8 +7,13 @@ It never installs anything without asking.
 
 - **Help → Check for Updates…** looks for a newer version. If there is one, it shows the release notes and an
   **Install** button.
-- **Options → General → Check for updates on startup** does the same check each time findex starts. It stays
-  silent unless there is an update. It is off by default.
+- **Pre-releases.** Only when you choose Check for Updates yourself, findex also looks at test builds
+  (pre-releases). If a newer normal release exists, it is offered first and the dialog mentions the pre-release. If the newest version is a pre-release, findex says so and asks whether you
+  want to install it anyway. The check on startup never mentions pre-releases.
+- **Options → General → Check for updates on startup** is **on by default**: findex contacts GitHub at
+  startup, at most once a day, to look for a new release. It stays silent when you are up to date or offline,
+  never delays the window, and no file names or search terms are sent. Untick the option to turn it off; your
+  choice is kept. Runs started with an explicit `-root` or `--file-list` never check.
 
 Afterwards, restart any open findex window to use the new version.
 
@@ -16,9 +21,16 @@ Afterwards, restart any open findex window to use the new version.
 
 | Command | What it does |
 |---|---|
-| `findex update` | download and install the newest release |
+| `findex update` | download and install the newest normal release (a newer pre-release is only mentioned) |
 | `findex update -check` | only report whether there is one |
-| `findex update -prerelease` | include test builds |
+| `findex update -prerelease` | include pre-releases |
+
+## Installed with a package manager
+
+Copies installed from the `.deb` or `.rpm` contain a file named `findex.managed` next to the programs. They never
+replace their own files: Check for Updates and `findex update` still say when a newer version exists. Download the new
+package from the [releases page](https://github.com/fetuffani/findex-public/releases) and install it over the old one,
+for example `sudo apt install ./findex-search_0.3.1_amd64.deb`. Your settings and index are kept.
 
 ## What happens during an update
 

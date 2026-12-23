@@ -4,6 +4,30 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-23
+
+### Added
+- Status bar feedback (R238): toggling Match case, Whole word, Match path, Diacritics or Regular expressions (shortcut or menu) says the new state ("Regular expressions: on"); changing the filter or sort order says so too ("Filter: Pictures", "Sort: Size, descending"). The message stays for several seconds and is not replaced by the search refresh.
+- Options → General → Tray icon style (R240): Color, Automatic monochrome, White or Black. The monochrome glyph is the folder with the magnifier cut out of the app icon, one colour on a transparent background. On Linux, Automatic installs `findex-symbolic.svg` in the icon theme so the panel recolours it; on Windows it follows the taskbar's light/dark theme. Applied at once.
+- While the very first index is being built the status bar says results may be incomplete (R241).
+
+### Changed
+- The "+" new-tab button sits right after the last search tab and stays visible at the right end when the tabs scroll (R239).
+- The first filter is called "All files" instead of "Everything" (R245); saved filters keep working.
+- Check for updates on startup is on by default and runs at most once every 24 hours; an "off" from 0.3.0 or older is not treated as a choice, so existing users get the new default, and turning it off again is respected (R243). It never runs for sessions started with `-root` or `--file-list`.
+- Nemo: "Search with findex" and "Show disk usage" actions on a folder and on the empty area of a folder, with the folder option in Options → General (R227). Nautilus and Dolphin get "Show disk usage" too (R229).
+- Windows: the folder commands are also offered on drives, and a drive root such as `C:\` is passed correctly (R228).
+- `findex-gui -disk-usage FOLDER` opens the Disk usage tab at a folder or drive, in a running findex too, waiting for an index that is still being built and saying when the folder is not indexed (R229).
+
+### Fixed
+- Start menu, desktop, autostart and link entries name the icon file by its full path and findex rewrites entries made by older versions at startup; Windows shortcuts use the findex icon (R244).
+- The findex service checkbox always shows the real state after a failure, a cancelled password prompt or success, and is disabled with an explanation when findex is not installed in an administrators-only folder (R242).
+- Packaged installs never update themselves (R222): a `findex.managed` file next to the programs names the channel (deb, rpm, aur, homebrew, chocolatey, winget, msstore, snap). `findex update` and Help → Check for Updates still say when a newer version exists, but show how to update through that channel instead of downloading; unknown channel names get a generic text. The updater itself refuses to install (`UpdateError::Managed`).
+- The updater trusts a list of release public keys (R236): a release is accepted when its signature verifies with any of them, so a backup key kept offline can take over without anyone updating by hand. An empty list never accepts a release. docs/CODE-SIGNING.md explains how to create, store and use the backup key.
+- Pre-releases are offered only when you ask (R247): Help → Check for Updates offers the newest normal release first and mentions a newer pre-release; when only a pre-release is newer it asks whether to install it anyway. The check on startup and `findex update` stay on normal releases (the CLI prints one line when only a pre-release is newer; `findex update -prerelease` installs it).
+- Prepared, not yet published: AUR, Homebrew cask, Chocolatey package, Windows installer (NSIS, per user by default) and winget manifests, built by `scripts/build-packages.sh` (R224, R232, R233); a signed apt repository tree (`scripts/build-apt-repo.sh`).
+- `.deb` and `.rpm` packages (`findex-search`, amd64/x86_64 and arm64/aarch64) are built from the Linux archives by `scripts/build-linux-packages.sh`, listed in the signed `SHA256SUMS` and published with each release (R223). They are not signed with an OpenPGP key; install with `sudo apt install ./file.deb` or `sudo dnf install ./file.rpm` (see the Installation wiki page). The programs live in `/usr/lib/findex-search`, linked from `/usr/bin`, with menu entry, icon, man page and an optional systemd user unit. Their update message points to the downloads page.
+
 ## 0.3.0 - 2026-12-22
 
 ### Added

@@ -22,7 +22,7 @@ memory, follows changes on disk as they happen, and works entirely on your compu
 | **Licence** | [Freeware](License): free for everyone, including companies |
 | **Source code** | Not public at the moment. This repository holds the downloads, the documentation and the issue tracker |
 | **Price** | Free, with every feature included. [Supporting it](Donate) is optional |
-| **Privacy** | No telemetry and no account. The index stays on your computer ([details](FAQ#is-my-data-sent-anywhere)) |
+| **Privacy** | No telemetry and no account. The index stays on your computer; findex contacts GitHub at most once a day to look for a new version (can be turned off) ([details](FAQ#is-my-data-sent-anywhere)) |
 | **Downloads** | [Releases](https://github.com/fetuffani/findex-public/releases) |
 | **What's new** | [Changelog](Changelog) |
 

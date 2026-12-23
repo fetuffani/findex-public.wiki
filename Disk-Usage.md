@@ -5,7 +5,10 @@ extra scan.
 
 ## In the desktop app
 
-Open the **Disk usage** tab, or start with `findex-gui --du ~/`.
+Open the **Disk usage** tab, or start with `findex-gui -disk-usage ~/` (also `--du ~/`). With
+Options → General → **Show disk usage** on folders turned on, right-click a folder or drive in your file manager (Nemo,
+Nautilus, Dolphin, Windows Explorer) and choose **Show disk usage**. If findex is already running it shows the tab there;
+if the index is still being built it waits for the folder, and if the folder is not indexed it says so and shows the first folder.
 
 ![disk usage](images/disk-usage.png)
 

@@ -13,7 +13,7 @@ scan, every few minutes and when you quit (even in the middle of a scan), and lo
 previous results are searchable at once while the app checks for changes. During the very first scan, results
 appear as folders are read. Indexing runs at low priority so the computer stays responsive.
 
-The **filter bar** under the search box narrows results by type: Everything, Audio, Compressed,
+The **filter bar** under the search box narrows results by type: All files, Audio, Compressed,
 Documents, Executables, Folders, Pictures, Video. A filter combines with whatever you type.
 
 ## Search tabs and sidebar
@@ -273,8 +273,17 @@ search there); `findex-gui --toggle` shows or hides it, handy for a desktop keyb
 **File → New Window** (Ctrl+N) opens a window with its own search tabs, sharing the index.
 
 **Options → General** can also add findex to the Start menu / application menu, put a shortcut on the
-desktop, and add **Search with findex** to folders (Windows: right-click a folder; Linux: *Open With*,
-Nautilus *Scripts*, or the Dolphin folder context menu). It opens findex searching inside that folder, the same as `findex-gui -path FOLDER`.
+desktop, and add **Search with findex** and **Show disk usage** to folders (Windows: right-click a folder, the
+empty area of a folder, or a drive; Linux: *Open With*, Nautilus *Scripts*, the Dolphin folder context menu, and
+Nemo actions on a folder and on the empty area of a folder). **Search with findex** opens findex searching inside
+that folder, the same as `findex-gui -path FOLDER`; **Show disk usage** opens the Disk usage tab there, the same as
+`findex-gui -disk-usage FOLDER`. The menu and desktop entries use the findex icon by its full path, and when findex
+starts it rewrites entries made by an older version (old icon, moved program); it never creates an entry you did
+not turn on and never touches files it did not write.
+
+**findex service** (Options → General) needs findex installed in a folder only administrators can change, such as
+`/opt/findex`, next to `findexd`. In any other place the checkbox is disabled and says so: findex indexes by itself
+without the service.
 
 **Links:** with *Options → General → Open findex:// links* ticked, a link such as
 `findex://search?q=report%20ext:pdf` (in a note, a wiki or a chat) opens findex with that search.
@@ -295,7 +304,7 @@ Right-clicking a result opens the same file actions. The Search toggles and View
 
 **Apply** is greyed out until a setting differs from the saved state, and greys out again after Apply.
 
-- **General**: language (or *System default*), start findex at login, check for updates on startup, run in
+- **General**: language (or *System default*), start findex at login, check for updates on startup (on by default), run in
   background, show tray icon, and the [machine-wide findex service](Daemon#machine-wide-service-r166)
   (missing, stopped, or running). Changing the service requires administrator approval.
 - **Search**: search as you type (when off, press Enter), operator precedence (`OR > AND` like Everything, or
@@ -341,6 +350,7 @@ the system; to override it, start with `--lang pt-BR` or set `FINDEX_LANG`.
 |---|---|
 | `-s <search>` | start with this search |
 | `--du [path]` | open the Disk usage tab, optionally at a folder |
+| `-disk-usage FOLDER` | open the Disk usage tab at a folder or drive; a running findex shows it there, and while the index is still being built the tab waits for the folder (a message says when it is not indexed) |
 | `-root <dir>` | index only this folder in-process (repeatable) |
 | `-instance <name>` | connect to a named daemon instance |
 | `--server <url>` | search a [findex server](HTTP-Server#searching-a-server-from-the-desktop-app) instead of the local index |

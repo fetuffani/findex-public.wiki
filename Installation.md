@@ -5,7 +5,8 @@ Download the archive for your system from the
 
 | System | File |
 |---|---|
-| Linux x86_64 | `findex-<version>-linux-x86_64.tar.gz` |
+| Linux x86_64 | `findex-<version>-linux-x86_64.tar.gz`, or a package: `findex-search_<version>_amd64.deb`, `findex-search-<version>-1.x86_64.rpm` |
+| Linux ARM64 | the packages `findex-search_<version>_arm64.deb` and `findex-search-<version>-1.aarch64.rpm` when the release lists them |
 | Windows x86_64 | `findex-<version>-windows-x86_64.zip` |
 | Windows ARM64 and Linux ARM64 | Planned, not available yet |
 | macOS | [Planned](#macos), not available yet |
@@ -21,7 +22,34 @@ Each archive contains:
 | `findex` | Command line tool |
 | `findex-server` | HTTP server and web UI |
 
-## Linux
+## Linux packages (.deb and .rpm)
+
+Easiest for Debian, Ubuntu, Linux Mint, Fedora and relatives. Download the file for your system from the
+[Releases](https://github.com/fetuffani/findex-public/releases) page (not the Source code links).
+
+| System | Install |
+|---|---|
+| Debian, Ubuntu, Linux Mint, Pop!_OS | `sudo apt install ./findex-search_<version>_amd64.deb` |
+| Fedora, RHEL and relatives | `sudo dnf install ./findex-search-<version>-1.x86_64.rpm` |
+| openSUSE | `sudo zypper install ./findex-search-<version>-1.x86_64.rpm`. zypper warns that the package is unsigned and asks whether to continue: findex packages are not signed with an OpenPGP key (see below). |
+
+Use `./` before the file name, so that apt and dnf read the file instead of looking for a package by name.
+The package puts the programs in `/usr/lib/findex-search`, links them in `/usr/bin`, and adds the menu entry, icon and a
+systemd *user* unit (`findexd.service`, not enabled: `systemctl --user enable --now findexd`).
+
+- **They are unsigned packages.** There is no apt or dnf repository yet, so there is no package signing key to
+  trust. You can still check the file: the release lists every package in `SHA256SUMS`, and that file is signed with
+  the findex release key. See [How updates are verified](FAQ#how-updates-are-verified) for the `minisign` command, then
+  run `sha256sum -c --ignore-missing SHA256SUMS` in the folder with the downloaded files.
+- **Updating:** a package install never updates itself. Help → Check for Updates and `findex update` tell you when a
+  new version exists; download the new file from the Releases page and install it the same way, over the old one.
+- **Another program called findex:** the Linux application launcher *findex* by mdgaziur also provides `/usr/bin/findex`.
+  The two cannot be installed together: this package is named `findex-search` and declares a conflict with a package
+  named `findex`, so your package manager will ask to remove the other one first.
+- **Remove:** `sudo apt remove findex-search` (or `sudo dnf remove findex-search`). Your settings and index in
+  `~/.config/findex` and `~/.local/state/findex` are kept; delete them by hand to remove everything.
+
+## Linux (archive)
 
 ```sh
 tar xzf findex-*-linux-*.tar.gz
