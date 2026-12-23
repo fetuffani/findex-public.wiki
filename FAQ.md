@@ -58,7 +58,7 @@ installing anything:
 
 1. `SHA256SUMS` must carry a valid detached minisign (Ed25519) signature, `SHA256SUMS.minisig`, made with
    the release key that is built into the program. A missing or invalid signature aborts the update.
-   Builds that do not embed a key yet skip this step and log a warning.
+   This applies from version 0.3.0.
 2. The archive's SHA-256 must match its line in `SHA256SUMS`.
 
 If `findexd` is running (as a user process or a systemd user service) the updater stops it, swaps the
@@ -66,6 +66,19 @@ binaries, starts it again with the same arguments and waits for it to answer. If
 come up, the previous binaries are restored and the old daemon is started again. On Windows the old
 programs are renamed to `*.old` (a running `.exe` cannot be overwritten) and deleted the next time findex
 starts.
+
+### How do I check a download myself?
+
+`SHA256SUMS` lists the checksum of each file, and its signature proves that the list comes from the author. With
+[minisign](https://jedisct1.github.io/minisign/), in the folder with the downloaded files:
+
+```sh
+minisign -V -P RWTt+5HqK8illtYEwHEI6aEog4PvUPZw8Scbbot6LLT9YFfC7vT1Sue+ -m SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+The first command must say *Signature and comment signature verified*, the second *OK*. This is not a Windows
+code-signing certificate, so Windows still shows the SmartScreen warning.
 
 ### Is findex a replacement for Everything?
 

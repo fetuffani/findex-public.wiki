@@ -32,6 +32,8 @@ Your settings and index are kept.
 
 ## If it does not work
 
+- **"could not confirm that this update comes from the author":** nothing was installed. See
+  [The update could not be verified](Update-Not-Verified).
 - **findex cannot write to its folder:** a folder such as `C:\Program Files` or `/usr/local/bin` needs
   administrator rights. Run the update from an elevated terminal, or download the release and replace the files.
 - **No internet access:** download the release on another computer and extract it over the old version.
