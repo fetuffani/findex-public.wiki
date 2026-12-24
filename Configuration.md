@@ -53,6 +53,8 @@ Omit both schedule keys to inherit the global schedule, or set `rescan_every_hou
 | `exclude_network_mounts` | `true` | skip network and FUSE mounts (nfs, cifs, 9p, `fuse.*`, portals, gvfs) found below a root, like Everything's network drives; a mount you list as a root (or include as a volume) is still indexed. Trailing slashes in `roots` are ignored |
 | `ntfs_fast_scan` | `true` | Windows: read NTFS drives straight from the Master File Table, which is much faster than walking folders. Needs findex to run as administrator; otherwise folders are walked |
 | `auto_include_fixed` | `true` | With no `roots` set: index mounted local fixed volumes that appear later |
+| `drives_on_request` | `true` | Machine-wide service (Linux): people may ask it to keep a mounted drive they can read indexed, without a password (R261) |
+| `drives_per_person` | `8` | Most drives one person may keep indexed this way (32 in total) |
 | `auto_include_removable` | `false` | With no `roots` set: also index removable drives (USB sticks; mounted media on Linux) |
 | `auto_remove_offline` | `true` | Drop a drive or root from the index when it is disconnected; it is indexed again when it comes back |
 | `volume_check_secs` | `10` | How often findex checks for drives that appeared or went offline |

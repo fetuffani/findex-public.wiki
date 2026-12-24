@@ -4,6 +4,21 @@ All notable changes to findex. *Unreleased* is on the main development branch an
 
 ## Unreleased
 
+## 0.4.1 - 2026-12-24
+
+Published for Linux x86_64 only (`.tar.gz` and `.deb`); Windows stays on 0.3.1 until GitHub Actions builds it again.
+
+### Added
+- Machine-wide service (Linux): drives mounted by the desktop, such as `/run/media/you/DRIVE`, can be kept indexed on request (R261). New requests `Drives`, `TrackDrive`, `UntrackDrive` (protocol 7; protocols 4-6 still accepted). No password: the service checks that the path is exactly a mount point, local, readable by the person asking, not already indexed, within limits (`drives_per_person`, 32 in total), and others who cannot list the drive never see its names. Remembered by filesystem UUID in `drives.toml`; unlocked LUKS/BitLocker drives need the person's consent to save their names. `drives_on_request = false` turns it off.
+- Rescans with the machine-wide service (R262): a rescan of everything asks for an administrator password (new polkit action `io.github.fetuffani.findex.rescan-all`); a drive you added can be rescanned without one, once a minute. The refusal text now says what to do.
+- **Options → Indexes → Mounted drives** (R261): every drive you can read with its filesystem, size and state (indexed by the service, by findex itself, not indexed, offline, or cannot be indexed and why), with **Index**, **Stop** and **Rescan** buttons, and the switch **Index drives automatically when they are mounted** (on by default, USB drives included; a drive you stopped is not added again; encrypted drives always ask first). Without a service the list edits the built-in index's drive settings. All calls to the service run off the window's thread.
+
+### Fixed
+- Linux: a drive indexed by the findex service can be unmounted and ejected again. The change watcher kept a folder of the drive open all the time ("target is busy"); it now opens it only while it handles changes. A drive that is unmounted and mounted again is watched and compared again, however quick that was.
+- A person who may not list a folder no longer sees it as an index root of the machine-wide service.
+- The update dialog and `findex update` show the release notes as short plain text instead of raw Markdown (R259): the introduction, the downloads table and "Good to know" are left out, links keep only their text, and the text is cut on whole lines with "…". The dialog has a **Release notes** button that opens the full page.
+- After the app updates the package, the window no longer falls back to its own indexer when the findex service restarts (R260): it keeps the results on screen, shows "Reconnecting to the findex service…" and waits for the service in the background (about 15 s, about 60 s around an update it started, also in the window it restarts), and only then indexes by itself. Starting while the service is starting (or right after an update) shows the window at once and connects in the background; without an installed service start-up is as before. The status bar's service requests no longer run on the window's thread, and a service that accepts the connection but never answers cannot stall the wait. The administrator mode ends and its results are cleared as soon as the connection is lost.
+
 ## 0.4.0 - 2026-12-23
 
 Published for Linux x86_64 only (`.tar.gz` and `.deb`); Windows stays on 0.3.1 until GitHub Actions builds it again.

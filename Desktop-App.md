@@ -315,7 +315,16 @@ Right-clicking a result opens the same file actions. The Search toggles and View
   **Multi-user database name** adds the account name to the filename so users can choose a shared
   folder for their separate indexes. **Compact database** compresses the saved index to save disk
   space. Both switches default to off. Apply saves these choices for the next indexer start.
-  Switching compression preserves the saved index. **Force rebuild** rescans the active index now.
+  Switching compression preserves the saved index. **Force rebuild** rescans the active index now (with the
+  machine-wide service it asks for an administrator password; see [Daemon](Daemon#machine-wide-service-r166)).
+  **Mounted drives** lists every drive you can read with its filesystem, size and who indexes it: the service,
+  findex itself, nobody, or "cannot be indexed" (network shares and user-space filesystems such as sshfs or
+  gocryptfs, with the reason). **Index** asks the service to keep the drive indexed (no password; the service
+  checks what you may read), **Stop** removes it, **Rescan** reads it again (once a minute). The switch **Index
+  drives automatically when they are mounted** (on by default, USB drives included) adds every readable local
+  drive by itself; a drive you stopped is never added again by itself, and an encrypted (LUKS, BitLocker) drive
+  always asks first whether its names may be saved on the system disk. Without the service the same list edits
+  the built-in index's drive settings (applied with OK, effective at the next start).
 - **Folders**: select a configured root to edit its monitoring, rescan schedule, buffer size and overflow
   recovery. The monitoring and schedule controls can inherit global defaults. Apply saves the settings
   for the next indexer start. **Update selected folder** rescans that folder in the active index.

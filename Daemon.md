@@ -80,8 +80,7 @@ Install the binaries in an administrator-controlled directory before enabling th
 service uses the installed daemon executable. On Linux, installation checks that the executable and
 its parent directories are owned by root and writable only by root. On Windows it checks the owner and permissions of `findexd.exe` and of every folder above it: only SYSTEM, Administrators and TrustedInstaller may be able to change, delete or take ownership of them (the program's own folder also may not accept new files). A drive root that lets users create folders is fine; Program Files qualifies. If this cannot be determined the service is refused. Updates to an administrator-owned
 installation and service restart require administrator permission. Each person who queries the shared index
-sees only the names they could list themselves (see "What each person sees" below). Service shutdown, rescan
-and forced index saving are restricted on its IPC endpoint. Use the service manager for lifecycle operations.
+sees only the names they could list themselves (see "What each person sees" below). Service shutdown and forced index saving are restricted on its IPC endpoint (rescans: see below). Use the service manager for lifecycle operations.
 
 **What each person sees (R252).** The service identifies who is asking from the connection itself (on Linux
 from the kernel, on Windows from the pipe client), never from what the program says. Search results, counts,
@@ -113,6 +112,27 @@ entered and it is one grey block in the treemap. Reports use only what you can s
 includes closed folders. Administrators (root, or an elevated Windows token) see everything. Your growth
 history is kept in your own data folder. An older service that does not know this request makes the
 Disk usage tab say that the service must be updated.
+
+**Drives mounted by the desktop (R261, Linux).** The service indexes `/`, and a scan of `/` does not enter `/run`
+(a memory filesystem), so a drive mounted at `/run/media/you/DRIVE` is not indexed by itself. In **Options →
+Indexes → Drives** the app lists every mounted drive you can read (internal, USB, encrypted; network and FUSE
+mounts are shown as "cannot be indexed by the service") and asks the service to keep the ones you choose indexed;
+by default it does this by itself for every readable local drive that appears. No password is needed: the
+service checks, with your own permissions, that you can list the drive, that it is a real mount point and a local
+filesystem, and other people who cannot list it never see its names (rule R252). Limits: 8 drives per person, 32
+in total. Only who added a drive, or root, can stop it. The service remembers drives by filesystem UUID in
+`/var/lib/findex/drives.toml`, so a drive that returns at another path or after being unplugged is indexed again
+(unplugged drives follow `auto_remove_offline`). An unlocked LUKS or BitLocker drive asks once whether its names
+may be saved on the system disk (they stay in the saved index until the drive is removed from the index); no
+question when the system disk is encrypted too. An administrator can turn all of this off with
+`drives_on_request = false` in `/etc/findex/config.toml` and change the limit with `drives_per_person`.
+Keeping names of an unlocked drive in memory only is not possible without a larger change (the index, its growth
+history and the content cache are all written from the one index).
+
+**Rescans (R262).** With the machine service, **Options → Indexes → Force rebuild** and `findex reindex` ask for an
+administrator password (polkit action `io.github.fetuffani.findex.rescan-all`, never remembered) unless you are
+root. A drive you added can be rescanned from the drive list without a password, once a minute, one at a time.
+Changing the service's folders is still done by an administrator in `/etc/findex/config.toml`.
 
 Default clients prefer the running machine service. Explicit instances and `FINDEX_SOCKET` retain
 their separate endpoint. The desktop uses its embedded index when the service is unavailable.

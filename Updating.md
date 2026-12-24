@@ -5,8 +5,8 @@ It never installs anything without asking.
 
 ## From the app
 
-- **Help → Check for Updates…** looks for a newer version. If there is one, it shows the release notes and an
-  **Install** button.
+- **Help → Check for Updates…** looks for a newer version. If there is one, it shows a short summary of the release notes
+  (**Release notes** opens the full page) and an **Install** button.
 - **Pre-releases.** Only when you choose Check for Updates yourself, findex also looks at test builds
   (pre-releases). If a newer normal release exists, it is offered first and the dialog mentions the pre-release. If the newest version is a pre-release, findex says so and asks whether you
   want to install it anyway. The check on startup never mentions pre-releases.
@@ -14,6 +14,9 @@ It never installs anything without asking.
   startup, at most once a day, to look for a new release. It stays silent when you are up to date or offline,
   never delays the window, and no file names or search terms are sent. Untick the option to turn it off; your
   choice is kept. Runs started with an explicit `-root` or `--file-list` never check.
+
+While the findex service restarts for the update, open windows keep their results, show "Reconnecting to the findex service…" and
+wait for it (up to about a minute) instead of starting to index by themselves.
 
 Afterwards, restart any open findex window to use the new version (for `.deb` and `.rpm` copies, findex offers to do it).
 
