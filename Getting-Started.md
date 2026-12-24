@@ -49,4 +49,8 @@ findex du ~/Downloads
 
 ## 5. Choose what gets indexed
 
+USB and encrypted drives: see [Drives](Drives). Folders: **Options → Folders** and **Options → Exclude**. For the findex service or without a window:
+
 Create `config.toml` (see [Configuration](Configuration)) and run `findex reindex`.
+
+Next: [what findex can do](Features).

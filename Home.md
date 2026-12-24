@@ -23,11 +23,17 @@ voidtools *Everything* and understands most of its search syntax.
 
 1. [Installation](Installation)
 2. [Getting started](Getting-Started)
-3. [Search syntax](Search-Syntax) — the reference you'll come back to
+3. [What findex can do](Features) — a tour by task
+4. [Search syntax](Search-Syntax) — the reference you'll come back to
+
+**A drive is missing from the search?** An encrypted one (LUKS, BitLocker) needs your permission once: see [Drives](Drives).
 
 ## User guide
 
 - [Desktop app](Desktop-App) — window, keyboard shortcuts, filters, themes
+- [Menus and shortcuts](Menus) — every menu entry
+- [Options](Options) — every setting, page by page
+- [Drives](Drives) — internal, USB and encrypted drives
 - [Command line](Command-Line) — `findex` options, export formats, scripting with JSON
 - [Disk usage](Disk-Usage) — treemap and `findex du`
 - [Content search](Content-Search) — searching inside documents

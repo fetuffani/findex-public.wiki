@@ -115,9 +115,9 @@ Disk usage tab say that the service must be updated.
 
 **Drives mounted by the desktop (R261, Linux).** The service indexes `/`, and a scan of `/` does not enter `/run`
 (a memory filesystem), so a drive mounted at `/run/media/you/DRIVE` is not indexed by itself. In **Options →
-Indexes → Drives** the app lists every mounted drive you can read (internal, USB, encrypted; network and FUSE
+Indexes → Mounted drives** (steps and troubleshooting: [Drives](Drives)) the app lists every mounted drive you can read (internal, USB, encrypted; network and FUSE
 mounts are shown as "cannot be indexed by the service") and asks the service to keep the ones you choose indexed;
-by default it does this by itself for every readable local drive that appears. No password is needed: the
+by default it does this by itself for every readable local drive that appears, except encrypted ones. No password is needed: the
 service checks, with your own permissions, that you can list the drive, that it is a real mount point and a local
 filesystem, and other people who cannot list it never see its names (rule R252). Limits: 8 drives per person, 32
 in total. Only who added a drive, or root, can stop it. The service remembers drives by filesystem UUID in

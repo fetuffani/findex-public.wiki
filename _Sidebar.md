@@ -5,8 +5,11 @@
 **Using findex**
 - [Installation](Installation)
 - [Getting started](Getting-Started)
+- [What findex can do](Features)
 - [Search syntax](Search-Syntax)
 - [Desktop app](Desktop-App)
+- [Menus and shortcuts](Menus)
+- [Drives (USB, encrypted)](Drives)
 - [Command line](Command-Line)
 - [Disk usage](Disk-Usage)
 - [Content search](Content-Search)
@@ -14,6 +17,7 @@
 - [ETP/FTP server](ETP-FTP-Server)
 
 **Setup**
+- [Options](Options)
 - [Configuration](Configuration)
 - [Daemon](Daemon)
 - [Updating](Updating)

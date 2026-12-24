@@ -6,8 +6,14 @@
 - Is it **junk**? Caches, temp files (anything under `/tmp`), thumbnails, logs, build folders and the trash are
   hidden by default. Try `junk:` + your search, or `findex -junk`.
 - Is it excluded by `exclude_paths`, `exclude_globs` or `exclude_hidden`?
-- Was it created on a filesystem findex doesn't watch (network share, removable drive)? Run
+- Is it on a USB or encrypted drive? See [Drives](Drives).
+- Was it created on a filesystem findex doesn't watch (a network share)? Run
   `findex reindex`.
+
+### My USB or encrypted drive is not indexed
+
+An encrypted drive (LUKS, BitLocker) needs your permission once: **Options → Indexes → Mounted drives → Index → Index and save names**.
+**Force rebuild** does not add drives. Everything else is in [Drives](Drives).
 
 ### The status bar says "Built-in indexer"
 
